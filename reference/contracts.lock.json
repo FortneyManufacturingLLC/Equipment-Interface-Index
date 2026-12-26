@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/FortneyManufacturingLLC/Capability-Contracts",
-  "commit": "c9c90ebb420d55dd7911ef5e6cfac047773807cb",
+  "commit": "c07328e270835805fd9d3008d893b70f645b9b5e",
   "version": "0.1.0",
   "registry": "reference/capabilities.json",
   "runtime": "reference/contracts/src/capability_contracts.py",
