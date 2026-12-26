@@ -1,0 +1,539 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgOpenNexus reference index</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5f5;
+      color: #1c303a;
+      font-family:
+        Segoe UI,
+        Arial,
+        sans-serif;
+      font-size: 15px;
+    }
+    header {
+      padding: 28px 34px;
+      background: #133b40;
+      color: #fff;
+    }
+    header p {
+      max-width: 880px;
+      color: #d4e4e3;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    h3 {
+      font-size: 17px;
+      margin-top: 25px;
+    }
+    a {
+      color: #126c78;
+    }
+    header a {
+      color: #fff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      max-width: 1600px;
+      margin: auto;
+      min-height: 80vh;
+    }
+    aside {
+      padding: 24px;
+      border-right: 1px solid #d0dada;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    input,
+    select {
+      font: inherit;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #a8b9bc;
+      border-radius: 5px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+    #records button {
+      display: block;
+      text-align: left;
+      width: 100%;
+      padding: 15px 12px;
+      border: 0;
+      border-left: 3px solid transparent;
+      background: transparent;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      color: inherit;
+    }
+    #records button[aria-current="true"] {
+      background: #dcebe8;
+      border-left-color: #167f72;
+    }
+    #records small {
+      display: block;
+      margin-top: 5px;
+      color: #52676c;
+    }
+    article {
+      padding: 30px 34px;
+      min-width: 0;
+    }
+    .meta {
+      color: #536a70;
+      line-height: 1.55;
+    }
+    .notice {
+      padding: 14px 17px;
+      background: #fff4d9;
+      border-left: 3px solid #b48225;
+      line-height: 1.6;
+      margin: 18px 0;
+    }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 7px;
+      border-radius: 4px;
+      background: #e5eeef;
+      color: #285761;
+      margin: 3px 4px 3px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #dce4e5;
+      padding: 12px;
+      line-height: 1.5;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #527078;
+    }
+    td:first-child {
+      width: 55px;
+    }
+    td p {
+      margin: 5px 0;
+    }
+    .table-wrap {
+      overflow: auto;
+    }
+    details {
+      margin: 18px 0;
+      border: 1px solid #cbd7d9;
+      border-radius: 5px;
+      background: #fff;
+      padding: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    ul {
+      line-height: 1.6;
+      padding-left: 21px;
+    }
+    .source {
+      font-size: 12px;
+      display: block;
+      margin: 5px 0;
+    }
+    .muted {
+      color: #64797e;
+      font-size: 13px;
+    }
+    .pinout {
+      overflow: auto;
+      background: white;
+      border: 1px solid #d3dfe1;
+      margin-top: 12px;
+    }
+    .pinout img {
+      width: 100%;
+      min-width: 850px;
+      display: block;
+    }
+    .empty {
+      padding: 30px;
+      color: #5b7075;
+    }
+    #count {
+      font-size: 13px;
+      margin: 0 0 16px;
+      color: #516c72;
+    }
+    .bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #e3ac31;
+      outline-offset: 2px;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid #d0dada;
+      }
+      article,
+      header {
+        padding: 22px;
+      }
+      #records {
+        max-height: 220px;
+        overflow: auto;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .pinout img {
+        min-width: 750px;
+      }
+    }
+  </style>
+  <header>
+    <h1 id="heading"></h1>
+    <p id="intro"></p>
+  </header>
+  <main>
+    <aside>
+      <label for="search">Search records, pins and capabilities</label
+      ><input
+        id="search"
+        type="search"
+        placeholder="WAS, CAN, section, 24 V…"
+      /><label for="category">Application</label
+      ><select id="category">
+        <option value="">All applications</option>
+      </select>
+      <p id="count" aria-live="polite"></p>
+      <nav id="records" aria-label="Catalog records"></nav>
+    </aside>
+    <article id="detail"></article>
+  </main>
+  <script id="catalog" type="application/json">
+    {"kind": "equipment", "records": [{"id": "EQ-TJ-01", "title": "TeeJet 344B-family BEC actuator", "category": "motorized-valve", "application": "section-control", "manufacturer": "TeeJet", "variant": "344B-family BEC motor 50515-22P", "status": "candidate", "requirements": [{"capability": "PS-SUPPLY-OUT", "role": "permanent actuator power", "parameters": [{"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "current_measurement_voltage", "value": 13.8, "unit": "V", "kind": "test_condition", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "load_current", "value": 1.1, "unit": "A", "kind": "nominal_operating", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup duration and load conditions unspecified.", "source_ids": ["TJ-V"]}, {"name": "stall_current", "value": null, "unit": "A", "kind": "stall_unknown", "conditions": "Stalled motor conditions unspecified.", "source_ids": ["TJ-V"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["TJ-V"]}]}, {"capability": "DO-HIGH-SIDE", "role": "positive command lead", "parameters": [{"name": "command_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Positive command shown in12 V wiring diagrams. Exact operating threshold requires ordering-code review.", "source_ids": ["TJ-V"]}, {"name": "command_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Actuator load current belongs to permanent supply. Command-lead current unspecified.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed pp144-145, PDF pages1-2"}], "unknowns": ["Complete ordering code and harness pinout", "Startup current and duration", "Stall current", "Temperature and duty envelope", "Command-loss and power-loss state"], "notes": ["Nominal operating load current remains separate from startup, stall and command-lead current.", "Candidate electrical requirements require board-specific qualification."]}, {"id": "EQ-TJ-02", "title": "TeeJet 344B-family BE actuator", "category": "motorized-valve", "application": "section-control", "manufacturer": "TeeJet", "variant": "344B-family BE motor 50533-22", "status": "candidate", "requirements": [{"capability": "GP-H-BRIDGE", "role": "two-wire reversible actuator drive", "parameters": [{"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "current_measurement_voltage", "value": 13.8, "unit": "V", "kind": "test_condition", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "load_current", "value": 1.1, "unit": "A", "kind": "nominal_operating", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup duration and load conditions unspecified.", "source_ids": ["TJ-V"]}, {"name": "stall_current", "value": null, "unit": "A", "kind": "stall_unknown", "conditions": "Stalled motor conditions unspecified.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed p145, PDF page2"}], "unknowns": ["Complete ordering code and harness pinout", "Startup current and duration", "Stall current", "Temperature and duty envelope", "Command-loss and power-loss state"], "notes": ["Nominal operating load current remains separate from startup, stall and command-lead current.", "Candidate electrical requirements require board-specific qualification."]}, {"id": "EQ-TJ-03", "title": "TeeJet 346B-family BE actuator", "category": "motorized-valve", "application": "section-control", "manufacturer": "TeeJet", "variant": "346B-family BE motor 50533-25", "status": "candidate", "requirements": [{"capability": "GP-H-BRIDGE", "role": "two-wire reversible actuator drive", "parameters": [{"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "current_measurement_voltage", "value": 13.8, "unit": "V", "kind": "test_condition", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "load_current", "value": 1.75, "unit": "A", "kind": "nominal_operating", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup duration and load conditions unspecified.", "source_ids": ["TJ-V"]}, {"name": "stall_current", "value": null, "unit": "A", "kind": "stall_unknown", "conditions": "Stalled motor conditions unspecified.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed p145, PDF page2"}], "unknowns": ["Complete ordering code and harness pinout", "Startup current and duration", "Stall current", "Temperature and duty envelope", "Command-loss and power-loss state"], "notes": ["Nominal operating load current remains separate from startup, stall and command-lead current.", "Candidate electrical requirements require board-specific qualification."]}, {"id": "EQ-TJ-04", "title": "TeeJet AA344B regulating actuator", "category": "motorized-valve", "application": "rate-control", "manufacturer": "TeeJet", "variant": "AA344B R/RL motor 50516-03, 3 RPM", "status": "candidate", "requirements": [{"capability": "GP-H-BRIDGE", "role": "two-wire reversible actuator drive", "parameters": [{"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "current_measurement_voltage", "value": 13.8, "unit": "V", "kind": "test_condition", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "load_current", "value": 0.15, "unit": "A", "kind": "nominal_operating", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup duration and load conditions unspecified.", "source_ids": ["TJ-V"]}, {"name": "stall_current", "value": null, "unit": "A", "kind": "stall_unknown", "conditions": "Stalled motor conditions unspecified.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed pp144-145, PDF pages1-2"}], "unknowns": ["Complete ordering code and harness pinout", "Startup current and duration", "Stall current", "Temperature and duty envelope", "Command-loss and power-loss state"], "notes": ["Nominal operating load current remains separate from startup, stall and command-lead current.", "Candidate electrical requirements require board-specific qualification."]}, {"id": "EQ-TJ-05", "title": "TeeJet AA346B regulating actuator", "category": "motorized-valve", "application": "rate-control", "manufacturer": "TeeJet", "variant": "AA346B R/RL motor 50516-06, 6 RPM", "status": "candidate", "requirements": [{"capability": "GP-H-BRIDGE", "role": "two-wire reversible actuator drive", "parameters": [{"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal_system", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "current_measurement_voltage", "value": 13.8, "unit": "V", "kind": "test_condition", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "load_current", "value": 0.5, "unit": "A", "kind": "nominal_operating", "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.", "source_ids": ["TJ-V"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup duration and load conditions unspecified.", "source_ids": ["TJ-V"]}, {"name": "stall_current", "value": null, "unit": "A", "kind": "stall_unknown", "conditions": "Stalled motor conditions unspecified.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed p145, PDF page2"}], "unknowns": ["Complete ordering code and harness pinout", "Startup current and duration", "Stall current", "Temperature and duty envelope", "Command-loss and power-loss state"], "notes": ["Nominal operating load current remains separate from startup, stall and command-lead current.", "Candidate electrical requirements require board-specific qualification."]}, {"id": "EQ-TJ-06", "title": "TeeJet AA144 A-1 section solenoid", "category": "solenoid-valve", "application": "section-control", "manufacturer": "TeeJet", "variant": "AA144 A-1, 12 VDC", "status": "candidate", "requirements": [{"capability": "DO-HIGH-SIDE", "role": "switched coil supply", "parameters": [{"name": "coil_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected12 VDC solenoid option.", "source_ids": ["TJ-V"]}, {"name": "coil_current", "value": 2.5, "unit": "A", "kind": "published_draw", "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.", "source_ids": ["TJ-V"]}, {"name": "initial_current", "value": null, "unit": "A", "kind": "initial_unknown", "conditions": "Initial energization current unspecified.", "source_ids": ["TJ-V"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed p160, PDF page17"}], "unknowns": ["Exact valve and suppression ordering option", "Initial current and release transient", "Energized duty and temperature limits", "Connector pinout"], "notes": ["The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.", "Inductive load suppression and release timing require qualification."]}, {"id": "EQ-TJ-07", "title": "TeeJet AA145H-1 section solenoid", "category": "solenoid-valve", "application": "section-control", "manufacturer": "TeeJet", "variant": "AA145H-1, 12 VDC", "status": "candidate", "requirements": [{"capability": "DO-HIGH-SIDE", "role": "switched coil supply", "parameters": [{"name": "coil_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected12 VDC solenoid option.", "source_ids": ["TJ-V"]}, {"name": "coil_current", "value": 2.9, "unit": "A", "kind": "published_draw", "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.", "source_ids": ["TJ-V"]}, {"name": "initial_current", "value": null, "unit": "A", "kind": "initial_unknown", "conditions": "Initial energization current unspecified.", "source_ids": ["TJ-V"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["TJ-V"]}]}], "sources": [{"id": "TJ-V", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf", "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c", "locator": "printed p160, PDF page17"}], "unknowns": ["Exact valve and suppression ordering option", "Initial current and release transient", "Energized duty and temperature limits", "Connector pinout"], "notes": ["The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.", "Inductive load suppression and release timing require qualification."]}, {"id": "EQ-KZ-01", "title": "KZValve EH8 actuator", "category": "motorized-valve", "application": "section-or-rate-control", "manufacturer": "KZValve", "variant": "EH8, 110 RPM, 12 V motor option", "status": "candidate", "requirements": [{"capability": "PS-SUPPLY-OUT", "role": "permanent actuator supply", "parameters": [{"name": "supply_voltage_min", "value": 9, "unit": "V", "kind": "operating_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage_max", "value": 18, "unit": "V", "kind": "operating_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "load_current", "value": 0.4, "unit": "A", "kind": "operating", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "idle_current", "value": 0.04, "unit": "A", "kind": "idle", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "startup_current_min", "value": 1.8, "unit": "A", "kind": "startup_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_current_max", "value": 2.3, "unit": "A", "kind": "startup_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_duration", "value": 35, "unit": "ms", "kind": "startup_duration", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "stall_current", "value": 1.8, "unit": "A", "kind": "stall", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["KZ"]}]}, {"capability": "DO-HIGH-SIDE", "role": "conditional positive-signal command", "parameters": [{"name": "command_current_min", "value": 5, "unit": "mA", "kind": "minimum_input_drive", "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.", "source_ids": ["KZ"]}, {"name": "command_current_max", "value": null, "unit": "mA", "kind": "unknown", "conditions": "Maximum input draw unspecified in retained evidence.", "source_ids": ["KZ"]}, {"name": "command_voltage_threshold", "value": null, "unit": "V", "kind": "unknown", "conditions": "Complete control-option wiring and threshold remain unresolved.", "source_ids": ["KZ"]}]}], "sources": [{"id": "KZ", "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf", "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9", "locator": "printed p85, PDF page86, technical data and wiring"}], "unknowns": ["Complete motor/control/connector ordering code", "Maximum command current and voltage threshold", "Command count and position/regulating control option", "Selected harness pinout", "Power-loss and command-loss behavior"], "notes": ["Positive-signal command is conditional on final selected control option.", "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.", "Alternative24 V motor data require a separate record."]}, {"id": "EQ-KZ-02", "title": "KZValve EH2 actuator", "category": "motorized-valve", "application": "section-or-rate-control", "manufacturer": "KZValve", "variant": "EH2, 5 RPM, 12 V motor option", "status": "candidate", "requirements": [{"capability": "PS-SUPPLY-OUT", "role": "permanent actuator supply", "parameters": [{"name": "supply_voltage_min", "value": 9, "unit": "V", "kind": "operating_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage_max", "value": 18, "unit": "V", "kind": "operating_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "load_current_min", "value": 0.8, "unit": "A", "kind": "operating_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "load_current_max", "value": 2.5, "unit": "A", "kind": "operating_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "idle_current", "value": 0.04, "unit": "A", "kind": "idle", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "startup_current_min", "value": 4.4, "unit": "A", "kind": "startup_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_current_max", "value": 11.5, "unit": "A", "kind": "startup_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_duration", "value": 35, "unit": "ms", "kind": "startup_duration", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "stall_current", "value": 7.5, "unit": "A", "kind": "stall", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["KZ"]}]}, {"capability": "DO-HIGH-SIDE", "role": "conditional positive-signal command", "parameters": [{"name": "command_current_min", "value": 10, "unit": "mA", "kind": "minimum_input_drive", "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.", "source_ids": ["KZ"]}, {"name": "command_current_max", "value": null, "unit": "mA", "kind": "unknown", "conditions": "Maximum input draw unspecified in retained evidence.", "source_ids": ["KZ"]}, {"name": "command_voltage_threshold", "value": null, "unit": "V", "kind": "unknown", "conditions": "Complete control-option wiring and threshold remain unresolved.", "source_ids": ["KZ"]}]}], "sources": [{"id": "KZ", "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf", "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9", "locator": "printed p75, PDF page76, technical data and wiring"}], "unknowns": ["Complete motor/control/connector ordering code", "Maximum command current and voltage threshold", "Command count and position/regulating control option", "Selected harness pinout", "Power-loss and command-loss behavior"], "notes": ["Positive-signal command is conditional on final selected control option.", "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.", "Alternative24 V motor data require a separate record."]}, {"id": "EQ-KZ-03", "title": "KZValve EH5 actuator", "category": "motorized-valve", "application": "section-or-rate-control", "manufacturer": "KZValve", "variant": "EH5, 5 RPM, 12 V motor option", "status": "candidate", "requirements": [{"capability": "PS-SUPPLY-OUT", "role": "permanent actuator supply", "parameters": [{"name": "supply_voltage_min", "value": 9, "unit": "V", "kind": "operating_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage_max", "value": 18, "unit": "V", "kind": "operating_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "supply_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "load_current_min", "value": 1.0, "unit": "A", "kind": "operating_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "load_current_max", "value": 3.0, "unit": "A", "kind": "operating_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "idle_current", "value": 0.04, "unit": "A", "kind": "idle", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "startup_current_min", "value": 6.6, "unit": "A", "kind": "startup_minimum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_current_max", "value": 7.2, "unit": "A", "kind": "startup_maximum", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.", "source_ids": ["KZ"]}, {"name": "startup_duration", "value": 35, "unit": "ms", "kind": "startup_duration", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}, {"name": "stall_current", "value": 10, "unit": "A", "kind": "stall", "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.", "source_ids": ["KZ"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["KZ"]}]}, {"capability": "DO-HIGH-SIDE", "role": "conditional positive-signal command", "parameters": [{"name": "command_current_min", "value": 10, "unit": "mA", "kind": "minimum_input_drive", "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.", "source_ids": ["KZ"]}, {"name": "command_current_max", "value": null, "unit": "mA", "kind": "unknown", "conditions": "Maximum input draw unspecified in retained evidence.", "source_ids": ["KZ"]}, {"name": "command_voltage_threshold", "value": null, "unit": "V", "kind": "unknown", "conditions": "Complete control-option wiring and threshold remain unresolved.", "source_ids": ["KZ"]}]}], "sources": [{"id": "KZ", "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf", "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9", "locator": "printed p79, PDF page80, technical data and wiring"}], "unknowns": ["Complete motor/control/connector ordering code", "Maximum command current and voltage threshold", "Command count and position/regulating control option", "Selected harness pinout", "Power-loss and command-loss behavior"], "notes": ["Positive-signal command is conditional on final selected control option.", "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.", "Alternative24 V motor data require a separate record."]}, {"id": "EQ-HF-01", "title": "HydraForce size-10 E-coil, 12 V", "category": "proportional-coil", "application": "hydraulic-valve-control", "manufacturer": "HydraForce", "variant": "Size 10 E-coil, 12 V option", "status": "candidate", "requirements": [{"capability": "DO-HIGH-SIDE", "role": "candidate switched coil feed", "parameters": [{"name": "coil_voltage", "value": 12, "unit": "V", "kind": "nominal", "conditions": "Selected coil voltage option.", "source_ids": ["HF-E10"]}, {"name": "coil_current", "value": 1.69, "unit": "A", "kind": "initial", "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.", "source_ids": ["HF-E10"]}, {"name": "operating_current", "value": null, "unit": "A", "kind": "operating_unknown", "conditions": "Operating or steady-state current was not established by initial-current field.", "source_ids": ["HF-E10"]}, {"name": "startup_duration", "value": null, "unit": "ms", "kind": "duration_unknown", "conditions": "Duration for stated initial current unspecified.", "source_ids": ["HF-E10"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["HF-E10"]}]}], "sources": [{"id": "HF-E10", "url": "https://www.hydraforce.com/globalassets/2.-products/product-pdf-override-files/coil_10-xxex-x_2026-07-22.pdf", "sha256": "eacfce2de2215c30bb42b462570d811be9168c224b5d25353cedca3d777a5fea", "locator": "PDF page1, initial current table"}], "unknowns": ["Complete coil, valve, termination and suppression ordering code", "Required proportional control current range", "PWM frequency, dither and current feedback", "Duty and temperature conditions", "Inductive energy and release timing"], "notes": ["Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.", "Initial coil current retains the manufacturer field meaning.", "Optional suppression-diode pulse ratings belong to a separate component protection field."]}, {"id": "EQ-HF-02", "title": "HydraForce size-10 E-coil, 24 V", "category": "proportional-coil", "application": "hydraulic-valve-control", "manufacturer": "HydraForce", "variant": "Size 10 E-coil, 24 V option", "status": "candidate", "requirements": [{"capability": "DO-HIGH-SIDE", "role": "candidate switched coil feed", "parameters": [{"name": "coil_voltage", "value": 24, "unit": "V", "kind": "nominal", "conditions": "Selected coil voltage option.", "source_ids": ["HF-E10"]}, {"name": "coil_current", "value": 0.84, "unit": "A", "kind": "initial", "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.", "source_ids": ["HF-E10"]}, {"name": "operating_current", "value": null, "unit": "A", "kind": "operating_unknown", "conditions": "Operating or steady-state current was not established by initial-current field.", "source_ids": ["HF-E10"]}, {"name": "startup_duration", "value": null, "unit": "ms", "kind": "duration_unknown", "conditions": "Duration for stated initial current unspecified.", "source_ids": ["HF-E10"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["HF-E10"]}]}], "sources": [{"id": "HF-E10", "url": "https://www.hydraforce.com/globalassets/2.-products/product-pdf-override-files/coil_10-xxex-x_2026-07-22.pdf", "sha256": "eacfce2de2215c30bb42b462570d811be9168c224b5d25353cedca3d777a5fea", "locator": "PDF page1, initial current table"}], "unknowns": ["Complete coil, valve, termination and suppression ordering code", "Required proportional control current range", "PWM frequency, dither and current feedback", "Duty and temperature conditions", "Inductive energy and release timing"], "notes": ["Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.", "Initial coil current retains the manufacturer field meaning.", "Optional suppression-diode pulse ratings belong to a separate component protection field."]}, {"id": "EQ-TJ-08", "title": "TeeJet 801 A / 801 / 802 flow meter", "category": "flow-sensor", "application": "flow-rate-measurement", "manufacturer": "TeeJet", "variant": "801 A/801/802 family, exact variant pending", "status": "candidate", "requirements": [{"capability": "PS-SUPPLY-OUT", "role": "sensor excitation", "parameters": [{"name": "supply_voltage_min", "value": 4.5, "unit": "V", "kind": "operating_minimum", "conditions": "Published sensor supply range.", "source_ids": ["TJ-E"]}, {"name": "supply_voltage_max", "value": 16, "unit": "V", "kind": "operating_maximum", "conditions": "Published sensor supply range.", "source_ids": ["TJ-E"]}, {"name": "supply_current", "value": null, "unit": "mA", "kind": "unknown", "conditions": "Sensor supply current unspecified.", "source_ids": ["TJ-E"]}]}, {"capability": "PS-RETURN", "role": "equipment return", "parameters": [{"name": "return_current", "value": null, "unit": "A", "kind": "unknown", "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.", "source_ids": ["TJ-E"]}]}, {"capability": "DI-PULSE", "role": "flow pulse receiver", "parameters": [{"name": "signal_voltage", "value": null, "unit": "V", "kind": "unknown", "conditions": "Output stage and high/low thresholds unspecified in retained source.", "source_ids": ["TJ-E"]}, {"name": "pulse_frequency_max", "value": null, "unit": "Hz", "kind": "unknown", "conditions": "Electrical pulse limit unspecified.", "source_ids": ["TJ-E"]}, {"name": "pulse_width_min", "value": null, "unit": "us", "kind": "unknown", "conditions": "Minimum pulse width unspecified.", "source_ids": ["TJ-E"]}]}], "sources": [{"id": "TJ-E", "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_09-electronics.pdf", "sha256": "ad1bbd5665c7c0ab41c08d365ce7292150a3ae0c859af318c5f2c2a20ae1bbfa", "locator": "printed p117, PDF page11"}], "unknowns": ["Exact sensor and harness variant", "Output sourcing/sinking stage", "Pull-up requirements", "High/low voltage and current thresholds", "Pulse frequency and width limits", "Supply current"], "notes": ["Select a protected timing-input capability after the exact output stage is documented."]}, {"id": "EQ-PH-01", "title": "Phidgets 3269_3 DC gear motor", "category": "brushed-dc-gear-motor", "application": "autosteer", "manufacturer": "Phidgets", "variant": "3269_3, 24 V, 588 RPM, 4.25:1", "status": "candidate", "requirements": [{"capability": "GP-H-BRIDGE", "role": "reversible steering motor drive", "parameters": [{"name": "motor_voltage", "value": 24, "unit": "V", "kind": "rated", "conditions": "Manufacturer rated voltage.", "source_ids": ["PH-3269-3"]}, {"name": "motor_current", "value": 2.2, "unit": "A", "kind": "rated", "conditions": "Manufacturer Rated Current field. Load and thermal conditions require qualification.", "source_ids": ["PH-3269-3"]}, {"name": "motor_current", "value": 10.8, "unit": "A", "kind": "stall", "conditions": "Manufacturer Stall Current field. Permitted stall duration unspecified.", "source_ids": ["PH-3269-3"]}, {"name": "startup_current", "value": null, "unit": "A", "kind": "startup_unknown", "conditions": "Startup current profile unspecified.", "source_ids": ["PH-3269-3"]}, {"name": "stall_duration", "value": null, "unit": "ms", "kind": "duration_unknown", "conditions": "Permitted stall duration unspecified.", "source_ids": ["PH-3269-3"]}]}], "sources": [{"id": "PH-3269-3", "url": "https://www.phidgets.com/?prodid=993", "sha256": "c4c0a28c699e1169d74a40f252bc16736115f3887c83e015088371cb96e16a47", "locator": "3269_3 product page, Product Specifications, Electrical Properties and DC Motor Controllers sections"}], "unknowns": ["Steering installation mechanical load and duty", "Startup current and duration", "Permitted stall duration and protection response", "Temperature envelope", "Harness connector and wire/current qualification", "Board-specific steering control and disengagement behavior"], "notes": ["Autosteer is the intended catalog application selected for this seed. The manufacturer page supplies motor electrical data.", "Manufacturer explains that reversing motor wiring reverses rotation and a motor controller provides direction/velocity control.", "Page title states5.1kg-cm. Product Specifications table states rated torque4.4kg-cm. Mechanical selection requires resolving this discrepancy."]}], "capabilities": [{"id": "PS-POWER-IN", "label": "Power input", "category": "power"}, {"id": "PS-SUPPLY-OUT", "label": "Accessory or sensor supply output", "category": "power"}, {"id": "PS-SUPPLY-RAIL", "label": "Supply rail connection", "category": "power"}, {"id": "PS-RETURN", "label": "Common power return", "category": "power"}, {"id": "PS-SIGNAL-RETURN", "label": "Signal return or reference", "category": "power"}, {"id": "AI-VOLTAGE", "label": "Analog voltage input", "category": "analog"}, {"id": "AI-CURRENT-LOOP", "label": "Current-loop analog input", "category": "analog"}, {"id": "AI-DIFFERENTIAL", "label": "Differential analog input member", "category": "analog"}, {"id": "AI-MCU-UNCONDITIONED", "label": "Jumpered MCU analog connection", "category": "analog"}, {"id": "DI-DIGITAL", "label": "Discrete switch input", "category": "input"}, {"id": "DI-PULSE", "label": "Pulse input", "category": "input"}, {"id": "DO-MOTOR-TERMINAL", "label": "Motor driver terminal", "category": "output"}, {"id": "DO-MODE-DEPENDENT", "label": "Configuration-dependent driver terminal", "category": "output"}, {"id": "DO-HIGH-SIDE", "label": "High-side switched output", "category": "output"}, {"id": "DO-LOW-SIDE", "label": "Low-side switched output", "category": "output"}, {"id": "DO-POWERED-CHANGEOVER", "label": "Powered supply/ground changeover output", "category": "output"}, {"id": "DO-PULSE", "label": "Pulse output", "category": "output"}, {"id": "PI-CAN-H", "label": "CAN high conductor", "category": "communications"}, {"id": "PI-CAN-L", "label": "CAN low conductor", "category": "communications"}, {"id": "PI-CAN", "label": "CAN bus interface group", "category": "group"}, {"id": "GP-H-BRIDGE", "label": "Paired reversing motor drive", "category": "group"}, {"id": "GP-WAS", "label": "Wheel-angle sensor interface group", "category": "group"}, {"id": "SP-NOT-CONNECTED", "label": "Unconnected position", "category": "special"}]}
+  </script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("catalog").textContent);
+    const board = data.kind === "boards";
+    const definitions = new Map(data.capabilities.map((c) => [c.id, c]));
+    const detail = document.getElementById("detail");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    let selected =
+      decodeURIComponent(location.hash.slice(1)) || data.records[0]?.id;
+    document.title = board
+      ? "Board Capability Index"
+      : "Equipment Interface Index";
+    document.getElementById("heading").textContent = document.title;
+    document.getElementById("intro").textContent = board
+      ? "AgOpenNexus · Source-reviewed pin allocations for autosteer, rate and section-control boards. Select a board to inspect each connection and its evidence."
+      : "AgOpenNexus · Candidate equipment interfaces and published electrical requirements. Select an exact variant to review power, command and feedback needs.";
+    function node(tag, text, cls) {
+      const n = document.createElement(tag);
+      if (text !== undefined) n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    }
+    function link(text, url) {
+      const a = node("a", text);
+      a.href = url;
+      return a;
+    }
+    function application(record) {
+      return board ? record.category : record.application;
+    }
+    function searchText(record) {
+      const bindings = board ? record.connector.pins : record.requirements;
+      const parameters = bindings.flatMap((binding) => binding.parameters);
+      return (
+        JSON.stringify(record) +
+        " " +
+        parameters.map(parameterText).join(" ")
+      ).toLowerCase();
+    }
+    for (const value of [...new Set(data.records.map(application))].sort()) {
+      const option = node("option", value);
+      option.value = value;
+      category.append(option);
+    }
+    function sourceEntries(record) {
+      return Array.isArray(record.sources)
+        ? record.sources.map((s) => [s.id, s])
+        : Object.entries(record.sources);
+    }
+    function parameterText(p) {
+      const value =
+        p.value === null
+          ? "unknown"
+          : Array.isArray(p.value)
+            ? p.value.join("–")
+            : p.value;
+      return `${p.name.replaceAll("_", " ")} · ${value} ${p.unit} · ${p.kind}`;
+    }
+    function parameterList(parameters, parent, record) {
+      for (const p of parameters) {
+        parent.append(node("p", parameterText(p)));
+        if (p.conditions) parent.append(node("p", p.conditions, "muted"));
+        for (const id of p.source_ids) {
+          const source = sourceEntries(record).find(([key]) => key === id)?.[1];
+          if (source)
+            parent.append(
+              link(
+                `Source ${id}${source.locator ? " · " + source.locator : ""}`,
+                source.url,
+              ),
+            );
+        }
+      }
+    }
+    function show(record) {
+      detail.replaceChildren();
+      detail.append(node("h2", record.title));
+      detail.append(
+        node(
+          "p",
+          board
+            ? `${record.version} · ${record.connector.id} · ${record.connector.positions} positions · ${record.evidence_status}`
+            : `${record.manufacturer} · ${record.variant} · ${record.status}`,
+          "meta",
+        ),
+      );
+      detail.append(
+        node(
+          "p",
+          board
+            ? record.scope
+            : "Published values retain their stated operating conditions. Complete ordering options, startup behavior and installation qualification may remain open.",
+          "notice",
+        ),
+      );
+      if (board) {
+        detail.append(
+          node(
+            "p",
+            `Viewing orientation · ${record.connector.orientation.evidence}`,
+            "meta",
+          ),
+        );
+        const bar = node("div", undefined, "bar");
+        bar.append(
+          link("Open capability-box pinout", `pinouts/${record.id}.svg`),
+        );
+        detail.append(bar);
+        const panel = node("details");
+        panel.append(node("summary", "Capability-box pinout"));
+        const imageWrap = node("div", undefined, "pinout");
+        const img = node("img");
+        img.src = `pinouts/${record.id}.svg`;
+        img.alt = `Numerically ordered ${record.title} pins with source-reviewed capability boxes`;
+        imageWrap.append(img);
+        panel.append(imageWrap);
+        detail.append(panel);
+        if (record.firmware_discrepancy) {
+          detail.append(node("p", record.firmware_discrepancy.facts, "notice"));
+          detail.append(
+            link("Reviewed firmware", record.firmware_discrepancy.url),
+          );
+        }
+        detail.append(node("h3", "Shared pin groups and configuration"));
+        for (const group of record.capability_groups || []) {
+          const p = node("p");
+          p.append(
+            node(
+              "strong",
+              `${group.id} · ${group.capability} · pins ${group.pins.join(", ")}`,
+            ),
+            node("span", ` — ${group.conditions}`),
+          );
+          detail.append(p);
+        }
+        for (const item of record.assembly_conditions ||
+          record.shared_constraints ||
+          []) {
+          const p = node("p", item.detail, "meta");
+          detail.append(p);
+        }
+        if (record.current_annotation)
+          detail.append(
+            node(
+              "p",
+              `${record.current_annotation.value_A} A ${record.current_annotation.type} · ${record.current_annotation.finding}`,
+              "notice",
+            ),
+          );
+        detail.append(node("h3", "Field connector pins"));
+        const wrap = node("div", undefined, "table-wrap");
+        const table = node("table");
+        const head = node("tr");
+        for (const h of [
+          "Pin",
+          "Function and capabilities",
+          "Electrical evidence",
+        ])
+          head.append(node("th", h));
+        const thead = node("thead");
+        thead.append(head);
+        table.append(thead);
+        const body = node("tbody");
+        for (const pin of record.connector.pins) {
+          const row = node("tr");
+          row.append(node("td", String(pin.pin)));
+          const role = node("td");
+          role.append(node("strong", pin.label));
+          for (const id of pin.capabilities)
+            role.append(
+              node("div", `${id} · ${definitions.get(id).label}`, "chip"),
+            );
+          if (pin.mode_functions)
+            for (const [mode, label] of Object.entries(pin.mode_functions))
+              role.append(
+                node("p", `${mode.replaceAll("_", " ")} → ${label}`, "muted"),
+              );
+          const evidence = node("td");
+          evidence.append(node("p", pin.fact));
+          parameterList(pin.parameters, evidence, record);
+          for (const ref of pin.evidence) {
+            const source = record.sources[ref.source];
+            const a = link(`${ref.source} · ${ref.locator}`, source.url);
+            a.className = "source";
+            evidence.append(a);
+          }
+          row.append(role, evidence);
+          body.append(row);
+        }
+        table.append(body);
+        wrap.append(table);
+        detail.append(wrap);
+      } else {
+        detail.append(node("h3", "Required board capabilities"));
+        for (const requirement of record.requirements) {
+          const box = node("section");
+          box.append(
+            node("h3", requirement.role),
+            node(
+              "span",
+              `${requirement.capability} · ${definitions.get(requirement.capability).label}`,
+              "chip",
+            ),
+          );
+          parameterList(requirement.parameters, box, record);
+          detail.append(box);
+        }
+        if (record.unknowns.length) {
+          detail.append(node("h3", "Open electrical questions"));
+          const ul = node("ul");
+          for (const item of record.unknowns) ul.append(node("li", item));
+          detail.append(ul);
+        }
+        for (const note of record.notes) detail.append(node("p", note, "meta"));
+      }
+      detail.append(node("h3", "Sources"));
+      for (const [id, source] of sourceEntries(record)) {
+        const p = node("p");
+        p.append(link(id, source.url));
+        if (source.locator) p.append(node("span", ` · ${source.locator}`));
+        if (source.commit)
+          p.append(node("span", ` · ${source.commit.slice(0, 12)}`, "muted"));
+        detail.append(p);
+      }
+      const raw = node("details");
+      raw.append(
+        node("summary", "Full record, resource groups and assembly conditions"),
+        node("pre", JSON.stringify(record, null, 2)),
+      );
+      detail.append(raw);
+    }
+    function refresh() {
+      const query = search.value.trim().toLowerCase();
+      const matches = data.records.filter(
+        (r) =>
+          (!category.value || application(r) === category.value) &&
+          searchText(r).includes(query),
+      );
+      const nav = document.getElementById("records");
+      nav.replaceChildren();
+      document.getElementById("count").textContent =
+        `${matches.length} of ${data.records.length} records`;
+      if (!matches.some((r) => r.id === selected)) selected = matches[0]?.id;
+      for (const r of matches) {
+        const button = node("button");
+        button.type = "button";
+        button.setAttribute("aria-current", String(r.id === selected));
+        button.append(node("strong", r.title), node("small", application(r)));
+        button.onclick = () => {
+          selected = r.id;
+          history.replaceState(null, "", "#" + encodeURIComponent(selected));
+          refresh();
+        };
+        nav.append(button);
+      }
+      const record = matches.find((r) => r.id === selected);
+      if (record) show(record);
+      else {
+        detail.replaceChildren(
+          node(
+            "p",
+            "No matching records. Try a capability ID or equipment model.",
+            "empty",
+          ),
+        );
+      }
+    }
+    search.addEventListener("input", refresh);
+    category.addEventListener("change", refresh);
+    window.addEventListener("hashchange", () => {
+      selected = decodeURIComponent(location.hash.slice(1));
+      refresh();
+    });
+    refresh();
+  </script>
+</html>

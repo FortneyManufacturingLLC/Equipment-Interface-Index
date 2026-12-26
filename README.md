@@ -2,13 +2,32 @@
 
 # Equipment Interface Index
 
-Source-backed electrical needs of equipment connected to agricultural controllers,
-including autosteer motors, wheel-angle sensors, hydraulic actuators, section valves,
-rate valves, flow sensors and external driver modules.
+Source-backed electrical needs of equipment connected to agricultural controllers, including section valves, rate valves, flow sensors, electric autosteer motors and hydraulic coils.
 
-Each profile identifies equipment variant, connection roles, voltage/current semantics,
-timing, resource needs, source provenance and remaining qualification work. Stable
-capability IDs link equipment needs to the Board Capability Index.
+The initial catalog contains 14 candidate equipment profiles. Each profile preserves exact known variant, separate power and command roles, voltage windows, operating conditions, current semantics and remaining electrical questions.
 
-Documentation/data use CC-BY-SA-4.0. Tools use GPL-3.0-only. Manufacturer literature and
-third-party designs retain their respective licenses and attribution.
+Open [the offline browser](site/index.html) after cloning or downloading this repository. Search by model, application, capability ID or electrical claim.
+
+`data/equipment.json` owns equipment requirements. `reference/capabilities.json` is a locked snapshot from Board Capability Index. Its exact source commit and file hash live in `reference/board-index.json`.
+
+## Validate and regenerate
+
+```powershell
+python tools/catalog.py
+python tools/catalog.py --check
+python -m unittest discover -s tools -p test_catalog.py
+```
+
+These commands use the Python standard library. Update the shared registry through Board Capability Index, then deliberately refresh the snapshot and lock. The initial validator and browser tools are copied from that repository under GPL-3.0-only.
+
+## Add a record
+
+Add exact identity and source provenance before assigning electrical roles. Give every numeric claim its source semantics and conditions. Preserve unknown quantities as null. Run validation, tests and generation, then commit the data and generated site together.
+
+Read [the data contract and coverage workflow](docs/data-model.md) and [the research backlog](docs/coverage-backlog.md).
+
+Initial records carry source-reviewed or candidate evidence states. Assembly qualification requires an explicit test-backed evidence contract. Current tools present factual observations and open questions for engineering review.
+
+## License
+
+Documentation and data use CC-BY-SA-4.0. Tools use GPL-3.0-only. Third-party source designs and manufacturer literature retain their original rights and attribution. Original manufacturer PDFs and source-board images are linked through provenance records.

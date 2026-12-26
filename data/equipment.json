@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "EQ-TJ-01",
+      "title": "TeeJet 344B-family BEC actuator",
+      "category": "motorized-valve",
+      "application": "section-control",
+      "manufacturer": "TeeJet",
+      "variant": "344B-family BEC motor 50515-22P",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "permanent actuator power",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "current_measurement_voltage",
+              "value": 13.8,
+              "unit": "V",
+              "kind": "test_condition",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 1.1,
+              "unit": "A",
+              "kind": "nominal_operating",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup duration and load conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": null,
+              "unit": "A",
+              "kind": "stall_unknown",
+              "conditions": "Stalled motor conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "positive command lead",
+          "parameters": [
+            {
+              "name": "command_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Positive command shown in12 V wiring diagrams. Exact operating threshold requires ordering-code review.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "command_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Actuator load current belongs to permanent supply. Command-lead current unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed pp144-145, PDF pages1-2"
+        }
+      ],
+      "unknowns": [
+        "Complete ordering code and harness pinout",
+        "Startup current and duration",
+        "Stall current",
+        "Temperature and duty envelope",
+        "Command-loss and power-loss state"
+      ],
+      "notes": [
+        "Nominal operating load current remains separate from startup, stall and command-lead current.",
+        "Candidate electrical requirements require board-specific qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-02",
+      "title": "TeeJet 344B-family BE actuator",
+      "category": "motorized-valve",
+      "application": "section-control",
+      "manufacturer": "TeeJet",
+      "variant": "344B-family BE motor 50533-22",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "GP-H-BRIDGE",
+          "role": "two-wire reversible actuator drive",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "current_measurement_voltage",
+              "value": 13.8,
+              "unit": "V",
+              "kind": "test_condition",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 1.1,
+              "unit": "A",
+              "kind": "nominal_operating",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup duration and load conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": null,
+              "unit": "A",
+              "kind": "stall_unknown",
+              "conditions": "Stalled motor conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed p145, PDF page2"
+        }
+      ],
+      "unknowns": [
+        "Complete ordering code and harness pinout",
+        "Startup current and duration",
+        "Stall current",
+        "Temperature and duty envelope",
+        "Command-loss and power-loss state"
+      ],
+      "notes": [
+        "Nominal operating load current remains separate from startup, stall and command-lead current.",
+        "Candidate electrical requirements require board-specific qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-03",
+      "title": "TeeJet 346B-family BE actuator",
+      "category": "motorized-valve",
+      "application": "section-control",
+      "manufacturer": "TeeJet",
+      "variant": "346B-family BE motor 50533-25",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "GP-H-BRIDGE",
+          "role": "two-wire reversible actuator drive",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "current_measurement_voltage",
+              "value": 13.8,
+              "unit": "V",
+              "kind": "test_condition",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 1.75,
+              "unit": "A",
+              "kind": "nominal_operating",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup duration and load conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": null,
+              "unit": "A",
+              "kind": "stall_unknown",
+              "conditions": "Stalled motor conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed p145, PDF page2"
+        }
+      ],
+      "unknowns": [
+        "Complete ordering code and harness pinout",
+        "Startup current and duration",
+        "Stall current",
+        "Temperature and duty envelope",
+        "Command-loss and power-loss state"
+      ],
+      "notes": [
+        "Nominal operating load current remains separate from startup, stall and command-lead current.",
+        "Candidate electrical requirements require board-specific qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-04",
+      "title": "TeeJet AA344B regulating actuator",
+      "category": "motorized-valve",
+      "application": "rate-control",
+      "manufacturer": "TeeJet",
+      "variant": "AA344B R/RL motor 50516-03, 3 RPM",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "GP-H-BRIDGE",
+          "role": "two-wire reversible actuator drive",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "current_measurement_voltage",
+              "value": 13.8,
+              "unit": "V",
+              "kind": "test_condition",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 0.15,
+              "unit": "A",
+              "kind": "nominal_operating",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup duration and load conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": null,
+              "unit": "A",
+              "kind": "stall_unknown",
+              "conditions": "Stalled motor conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed pp144-145, PDF pages1-2"
+        }
+      ],
+      "unknowns": [
+        "Complete ordering code and harness pinout",
+        "Startup current and duration",
+        "Stall current",
+        "Temperature and duty envelope",
+        "Command-loss and power-loss state"
+      ],
+      "notes": [
+        "Nominal operating load current remains separate from startup, stall and command-lead current.",
+        "Candidate electrical requirements require board-specific qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-05",
+      "title": "TeeJet AA346B regulating actuator",
+      "category": "motorized-valve",
+      "application": "rate-control",
+      "manufacturer": "TeeJet",
+      "variant": "AA346B R/RL motor 50516-06, 6 RPM",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "GP-H-BRIDGE",
+          "role": "two-wire reversible actuator drive",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal_system",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "current_measurement_voltage",
+              "value": 13.8,
+              "unit": "V",
+              "kind": "test_condition",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 0.5,
+              "unit": "A",
+              "kind": "nominal_operating",
+              "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup duration and load conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": null,
+              "unit": "A",
+              "kind": "stall_unknown",
+              "conditions": "Stalled motor conditions unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed p145, PDF page2"
+        }
+      ],
+      "unknowns": [
+        "Complete ordering code and harness pinout",
+        "Startup current and duration",
+        "Stall current",
+        "Temperature and duty envelope",
+        "Command-loss and power-loss state"
+      ],
+      "notes": [
+        "Nominal operating load current remains separate from startup, stall and command-lead current.",
+        "Candidate electrical requirements require board-specific qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-06",
+      "title": "TeeJet AA144 A-1 section solenoid",
+      "category": "solenoid-valve",
+      "application": "section-control",
+      "manufacturer": "TeeJet",
+      "variant": "AA144 A-1, 12 VDC",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "switched coil supply",
+          "parameters": [
+            {
+              "name": "coil_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected12 VDC solenoid option.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "coil_current",
+              "value": 2.5,
+              "unit": "A",
+              "kind": "published_draw",
+              "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "initial_current",
+              "value": null,
+              "unit": "A",
+              "kind": "initial_unknown",
+              "conditions": "Initial energization current unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed p160, PDF page17"
+        }
+      ],
+      "unknowns": [
+        "Exact valve and suppression ordering option",
+        "Initial current and release transient",
+        "Energized duty and temperature limits",
+        "Connector pinout"
+      ],
+      "notes": [
+        "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.",
+        "Inductive load suppression and release timing require qualification."
+      ]
+    },
+    {
+      "id": "EQ-TJ-07",
+      "title": "TeeJet AA145H-1 section solenoid",
+      "category": "solenoid-valve",
+      "application": "section-control",
+      "manufacturer": "TeeJet",
+      "variant": "AA145H-1, 12 VDC",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "switched coil supply",
+          "parameters": [
+            {
+              "name": "coil_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected12 VDC solenoid option.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "coil_current",
+              "value": 2.9,
+              "unit": "A",
+              "kind": "published_draw",
+              "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "initial_current",
+              "value": null,
+              "unit": "A",
+              "kind": "initial_unknown",
+              "conditions": "Initial energization current unspecified.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-V",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
+          "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
+          "locator": "printed p160, PDF page17"
+        }
+      ],
+      "unknowns": [
+        "Exact valve and suppression ordering option",
+        "Initial current and release transient",
+        "Energized duty and temperature limits",
+        "Connector pinout"
+      ],
+      "notes": [
+        "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.",
+        "Inductive load suppression and release timing require qualification."
+      ]
+    },
+    {
+      "id": "EQ-KZ-01",
+      "title": "KZValve EH8 actuator",
+      "category": "motorized-valve",
+      "application": "section-or-rate-control",
+      "manufacturer": "KZValve",
+      "variant": "EH8, 110 RPM, 12 V motor option",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "permanent actuator supply",
+          "parameters": [
+            {
+              "name": "supply_voltage_min",
+              "value": 9,
+              "unit": "V",
+              "kind": "operating_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage_max",
+              "value": 18,
+              "unit": "V",
+              "kind": "operating_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "load_current",
+              "value": 0.4,
+              "unit": "A",
+              "kind": "operating",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "idle_current",
+              "value": 0.04,
+              "unit": "A",
+              "kind": "idle",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_min",
+              "value": 1.8,
+              "unit": "A",
+              "kind": "startup_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_max",
+              "value": 2.3,
+              "unit": "A",
+              "kind": "startup_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": 35,
+              "unit": "ms",
+              "kind": "startup_duration",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": 1.8,
+              "unit": "A",
+              "kind": "stall",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "conditional positive-signal command",
+          "parameters": [
+            {
+              "name": "command_current_min",
+              "value": 5,
+              "unit": "mA",
+              "kind": "minimum_input_drive",
+              "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_current_max",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Maximum input draw unspecified in retained evidence.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_voltage_threshold",
+              "value": null,
+              "unit": "V",
+              "kind": "unknown",
+              "conditions": "Complete control-option wiring and threshold remain unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "KZ",
+          "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf",
+          "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9",
+          "locator": "printed p85, PDF page86, technical data and wiring"
+        }
+      ],
+      "unknowns": [
+        "Complete motor/control/connector ordering code",
+        "Maximum command current and voltage threshold",
+        "Command count and position/regulating control option",
+        "Selected harness pinout",
+        "Power-loss and command-loss behavior"
+      ],
+      "notes": [
+        "Positive-signal command is conditional on final selected control option.",
+        "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
+        "Alternative24 V motor data require a separate record."
+      ]
+    },
+    {
+      "id": "EQ-KZ-02",
+      "title": "KZValve EH2 actuator",
+      "category": "motorized-valve",
+      "application": "section-or-rate-control",
+      "manufacturer": "KZValve",
+      "variant": "EH2, 5 RPM, 12 V motor option",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "permanent actuator supply",
+          "parameters": [
+            {
+              "name": "supply_voltage_min",
+              "value": 9,
+              "unit": "V",
+              "kind": "operating_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage_max",
+              "value": 18,
+              "unit": "V",
+              "kind": "operating_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "load_current_min",
+              "value": 0.8,
+              "unit": "A",
+              "kind": "operating_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "load_current_max",
+              "value": 2.5,
+              "unit": "A",
+              "kind": "operating_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "idle_current",
+              "value": 0.04,
+              "unit": "A",
+              "kind": "idle",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_min",
+              "value": 4.4,
+              "unit": "A",
+              "kind": "startup_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_max",
+              "value": 11.5,
+              "unit": "A",
+              "kind": "startup_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": 35,
+              "unit": "ms",
+              "kind": "startup_duration",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": 7.5,
+              "unit": "A",
+              "kind": "stall",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "conditional positive-signal command",
+          "parameters": [
+            {
+              "name": "command_current_min",
+              "value": 10,
+              "unit": "mA",
+              "kind": "minimum_input_drive",
+              "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_current_max",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Maximum input draw unspecified in retained evidence.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_voltage_threshold",
+              "value": null,
+              "unit": "V",
+              "kind": "unknown",
+              "conditions": "Complete control-option wiring and threshold remain unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "KZ",
+          "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf",
+          "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9",
+          "locator": "printed p75, PDF page76, technical data and wiring"
+        }
+      ],
+      "unknowns": [
+        "Complete motor/control/connector ordering code",
+        "Maximum command current and voltage threshold",
+        "Command count and position/regulating control option",
+        "Selected harness pinout",
+        "Power-loss and command-loss behavior"
+      ],
+      "notes": [
+        "Positive-signal command is conditional on final selected control option.",
+        "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
+        "Alternative24 V motor data require a separate record."
+      ]
+    },
+    {
+      "id": "EQ-KZ-03",
+      "title": "KZValve EH5 actuator",
+      "category": "motorized-valve",
+      "application": "section-or-rate-control",
+      "manufacturer": "KZValve",
+      "variant": "EH5, 5 RPM, 12 V motor option",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "permanent actuator supply",
+          "parameters": [
+            {
+              "name": "supply_voltage_min",
+              "value": 9,
+              "unit": "V",
+              "kind": "operating_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage_max",
+              "value": 18,
+              "unit": "V",
+              "kind": "operating_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "supply_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "load_current_min",
+              "value": 1.0,
+              "unit": "A",
+              "kind": "operating_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "load_current_max",
+              "value": 3.0,
+              "unit": "A",
+              "kind": "operating_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "idle_current",
+              "value": 0.04,
+              "unit": "A",
+              "kind": "idle",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_min",
+              "value": 6.6,
+              "unit": "A",
+              "kind": "startup_minimum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_current_max",
+              "value": 7.2,
+              "unit": "A",
+              "kind": "startup_maximum",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": 35,
+              "unit": "ms",
+              "kind": "startup_duration",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "stall_current",
+              "value": 10,
+              "unit": "A",
+              "kind": "stall",
+              "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "conditional positive-signal command",
+          "parameters": [
+            {
+              "name": "command_current_min",
+              "value": 10,
+              "unit": "mA",
+              "kind": "minimum_input_drive",
+              "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_current_max",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Maximum input draw unspecified in retained evidence.",
+              "source_ids": [
+                "KZ"
+              ]
+            },
+            {
+              "name": "command_voltage_threshold",
+              "value": null,
+              "unit": "V",
+              "kind": "unknown",
+              "conditions": "Complete control-option wiring and threshold remain unresolved.",
+              "source_ids": [
+                "KZ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "KZ",
+          "url": "https://idex.cachefly.net/KZV/KZValve_Catalog.pdf",
+          "sha256": "4fd43b691e08dd7d2ca175394a00d1c141cbd3e9bbc2da3998d25dc369795af9",
+          "locator": "printed p79, PDF page80, technical data and wiring"
+        }
+      ],
+      "unknowns": [
+        "Complete motor/control/connector ordering code",
+        "Maximum command current and voltage threshold",
+        "Command count and position/regulating control option",
+        "Selected harness pinout",
+        "Power-loss and command-loss behavior"
+      ],
+      "notes": [
+        "Positive-signal command is conditional on final selected control option.",
+        "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
+        "Alternative24 V motor data require a separate record."
+      ]
+    },
+    {
+      "id": "EQ-HF-01",
+      "title": "HydraForce size-10 E-coil, 12 V",
+      "category": "proportional-coil",
+      "application": "hydraulic-valve-control",
+      "manufacturer": "HydraForce",
+      "variant": "Size 10 E-coil, 12 V option",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "candidate switched coil feed",
+          "parameters": [
+            {
+              "name": "coil_voltage",
+              "value": 12,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected coil voltage option.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "coil_current",
+              "value": 1.69,
+              "unit": "A",
+              "kind": "initial",
+              "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "operating_current",
+              "value": null,
+              "unit": "A",
+              "kind": "operating_unknown",
+              "conditions": "Operating or steady-state current was not established by initial-current field.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": null,
+              "unit": "ms",
+              "kind": "duration_unknown",
+              "conditions": "Duration for stated initial current unspecified.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "HF-E10",
+          "url": "https://www.hydraforce.com/globalassets/2.-products/product-pdf-override-files/coil_10-xxex-x_2026-07-22.pdf",
+          "sha256": "eacfce2de2215c30bb42b462570d811be9168c224b5d25353cedca3d777a5fea",
+          "locator": "PDF page1, initial current table"
+        }
+      ],
+      "unknowns": [
+        "Complete coil, valve, termination and suppression ordering code",
+        "Required proportional control current range",
+        "PWM frequency, dither and current feedback",
+        "Duty and temperature conditions",
+        "Inductive energy and release timing"
+      ],
+      "notes": [
+        "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.",
+        "Initial coil current retains the manufacturer field meaning.",
+        "Optional suppression-diode pulse ratings belong to a separate component protection field."
+      ]
+    },
+    {
+      "id": "EQ-HF-02",
+      "title": "HydraForce size-10 E-coil, 24 V",
+      "category": "proportional-coil",
+      "application": "hydraulic-valve-control",
+      "manufacturer": "HydraForce",
+      "variant": "Size 10 E-coil, 24 V option",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "DO-HIGH-SIDE",
+          "role": "candidate switched coil feed",
+          "parameters": [
+            {
+              "name": "coil_voltage",
+              "value": 24,
+              "unit": "V",
+              "kind": "nominal",
+              "conditions": "Selected coil voltage option.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "coil_current",
+              "value": 0.84,
+              "unit": "A",
+              "kind": "initial",
+              "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "operating_current",
+              "value": null,
+              "unit": "A",
+              "kind": "operating_unknown",
+              "conditions": "Operating or steady-state current was not established by initial-current field.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": null,
+              "unit": "ms",
+              "kind": "duration_unknown",
+              "conditions": "Duration for stated initial current unspecified.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "HF-E10"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "HF-E10",
+          "url": "https://www.hydraforce.com/globalassets/2.-products/product-pdf-override-files/coil_10-xxex-x_2026-07-22.pdf",
+          "sha256": "eacfce2de2215c30bb42b462570d811be9168c224b5d25353cedca3d777a5fea",
+          "locator": "PDF page1, initial current table"
+        }
+      ],
+      "unknowns": [
+        "Complete coil, valve, termination and suppression ordering code",
+        "Required proportional control current range",
+        "PWM frequency, dither and current feedback",
+        "Duty and temperature conditions",
+        "Inductive energy and release timing"
+      ],
+      "notes": [
+        "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.",
+        "Initial coil current retains the manufacturer field meaning.",
+        "Optional suppression-diode pulse ratings belong to a separate component protection field."
+      ]
+    },
+    {
+      "id": "EQ-TJ-08",
+      "title": "TeeJet 801 A / 801 / 802 flow meter",
+      "category": "flow-sensor",
+      "application": "flow-rate-measurement",
+      "manufacturer": "TeeJet",
+      "variant": "801 A/801/802 family, exact variant pending",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "sensor excitation",
+          "parameters": [
+            {
+              "name": "supply_voltage_min",
+              "value": 4.5,
+              "unit": "V",
+              "kind": "operating_minimum",
+              "conditions": "Published sensor supply range.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            },
+            {
+              "name": "supply_voltage_max",
+              "value": 16,
+              "unit": "V",
+              "kind": "operating_maximum",
+              "conditions": "Published sensor supply range.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            },
+            {
+              "name": "supply_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Sensor supply current unspecified.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "equipment return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "A",
+              "kind": "unknown",
+              "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DI-PULSE",
+          "role": "flow pulse receiver",
+          "parameters": [
+            {
+              "name": "signal_voltage",
+              "value": null,
+              "unit": "V",
+              "kind": "unknown",
+              "conditions": "Output stage and high/low thresholds unspecified in retained source.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            },
+            {
+              "name": "pulse_frequency_max",
+              "value": null,
+              "unit": "Hz",
+              "kind": "unknown",
+              "conditions": "Electrical pulse limit unspecified.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            },
+            {
+              "name": "pulse_width_min",
+              "value": null,
+              "unit": "us",
+              "kind": "unknown",
+              "conditions": "Minimum pulse width unspecified.",
+              "source_ids": [
+                "TJ-E"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "TJ-E",
+          "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_09-electronics.pdf",
+          "sha256": "ad1bbd5665c7c0ab41c08d365ce7292150a3ae0c859af318c5f2c2a20ae1bbfa",
+          "locator": "printed p117, PDF page11"
+        }
+      ],
+      "unknowns": [
+        "Exact sensor and harness variant",
+        "Output sourcing/sinking stage",
+        "Pull-up requirements",
+        "High/low voltage and current thresholds",
+        "Pulse frequency and width limits",
+        "Supply current"
+      ],
+      "notes": [
+        "Select a protected timing-input capability after the exact output stage is documented."
+      ]
+    },
+    {
+      "id": "EQ-PH-01",
+      "title": "Phidgets 3269_3 DC gear motor",
+      "category": "brushed-dc-gear-motor",
+      "application": "autosteer",
+      "manufacturer": "Phidgets",
+      "variant": "3269_3, 24 V, 588 RPM, 4.25:1",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "GP-H-BRIDGE",
+          "role": "reversible steering motor drive",
+          "parameters": [
+            {
+              "name": "motor_voltage",
+              "value": 24,
+              "unit": "V",
+              "kind": "rated",
+              "conditions": "Manufacturer rated voltage.",
+              "source_ids": [
+                "PH-3269-3"
+              ]
+            },
+            {
+              "name": "motor_current",
+              "value": 2.2,
+              "unit": "A",
+              "kind": "rated",
+              "conditions": "Manufacturer Rated Current field. Load and thermal conditions require qualification.",
+              "source_ids": [
+                "PH-3269-3"
+              ]
+            },
+            {
+              "name": "motor_current",
+              "value": 10.8,
+              "unit": "A",
+              "kind": "stall",
+              "conditions": "Manufacturer Stall Current field. Permitted stall duration unspecified.",
+              "source_ids": [
+                "PH-3269-3"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "A",
+              "kind": "startup_unknown",
+              "conditions": "Startup current profile unspecified.",
+              "source_ids": [
+                "PH-3269-3"
+              ]
+            },
+            {
+              "name": "stall_duration",
+              "value": null,
+              "unit": "ms",
+              "kind": "duration_unknown",
+              "conditions": "Permitted stall duration unspecified.",
+              "source_ids": [
+                "PH-3269-3"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "PH-3269-3",
+          "url": "https://www.phidgets.com/?prodid=993",
+          "sha256": "c4c0a28c699e1169d74a40f252bc16736115f3887c83e015088371cb96e16a47",
+          "locator": "3269_3 product page, Product Specifications, Electrical Properties and DC Motor Controllers sections"
+        }
+      ],
+      "unknowns": [
+        "Steering installation mechanical load and duty",
+        "Startup current and duration",
+        "Permitted stall duration and protection response",
+        "Temperature envelope",
+        "Harness connector and wire/current qualification",
+        "Board-specific steering control and disengagement behavior"
+      ],
+      "notes": [
+        "Autosteer is the intended catalog application selected for this seed. The manufacturer page supplies motor electrical data.",
+        "Manufacturer explains that reversing motor wiring reverses rotation and a motor controller provides direction/velocity control.",
+        "Page title states5.1kg-cm. Product Specifications table states rated torque4.4kg-cm. Mechanical selection requires resolving this discrepancy."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgOpenNexus reference index</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5f5;
+      color: #1c303a;
+      font-family:
+        Segoe UI,
+        Arial,
+        sans-serif;
+      font-size: 15px;
+    }
+    header {
+      padding: 28px 34px;
+      background: #133b40;
+      color: #fff;
+    }
+    header p {
+      max-width: 880px;
+      color: #d4e4e3;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    h3 {
+      font-size: 17px;
+      margin-top: 25px;
+    }
+    a {
+      color: #126c78;
+    }
+    header a {
+      color: #fff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      max-width: 1600px;
+      margin: auto;
+      min-height: 80vh;
+    }
+    aside {
+      padding: 24px;
+      border-right: 1px solid #d0dada;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    input,
+    select {
+      font: inherit;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #a8b9bc;
+      border-radius: 5px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+    #records button {
+      display: block;
+      text-align: left;
+      width: 100%;
+      padding: 15px 12px;
+      border: 0;
+      border-left: 3px solid transparent;
+      background: transparent;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      color: inherit;
+    }
+    #records button[aria-current="true"] {
+      background: #dcebe8;
+      border-left-color: #167f72;
+    }
+    #records small {
+      display: block;
+      margin-top: 5px;
+      color: #52676c;
+    }
+    article {
+      padding: 30px 34px;
+      min-width: 0;
+    }
+    .meta {
+      color: #536a70;
+      line-height: 1.55;
+    }
+    .notice {
+      padding: 14px 17px;
+      background: #fff4d9;
+      border-left: 3px solid #b48225;
+      line-height: 1.6;
+      margin: 18px 0;
+    }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 7px;
+      border-radius: 4px;
+      background: #e5eeef;
+      color: #285761;
+      margin: 3px 4px 3px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #dce4e5;
+      padding: 12px;
+      line-height: 1.5;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #527078;
+    }
+    td:first-child {
+      width: 55px;
+    }
+    td p {
+      margin: 5px 0;
+    }
+    .table-wrap {
+      overflow: auto;
+    }
+    details {
+      margin: 18px 0;
+      border: 1px solid #cbd7d9;
+      border-radius: 5px;
+      background: #fff;
+      padding: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    ul {
+      line-height: 1.6;
+      padding-left: 21px;
+    }
+    .source {
+      font-size: 12px;
+      display: block;
+      margin: 5px 0;
+    }
+    .muted {
+      color: #64797e;
+      font-size: 13px;
+    }
+    .pinout {
+      overflow: auto;
+      background: white;
+      border: 1px solid #d3dfe1;
+      margin-top: 12px;
+    }
+    .pinout img {
+      width: 100%;
+      min-width: 850px;
+      display: block;
+    }
+    .empty {
+      padding: 30px;
+      color: #5b7075;
+    }
+    #count {
+      font-size: 13px;
+      margin: 0 0 16px;
+      color: #516c72;
+    }
+    .bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #e3ac31;
+      outline-offset: 2px;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid #d0dada;
+      }
+      article,
+      header {
+        padding: 22px;
+      }
+      #records {
+        max-height: 220px;
+        overflow: auto;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .pinout img {
+        min-width: 750px;
+      }
+    }
+  </style>
+  <header>
+    <h1 id="heading"></h1>
+    <p id="intro"></p>
+  </header>
+  <main>
+    <aside>
+      <label for="search">Search records, pins and capabilities</label
+      ><input
+        id="search"
+        type="search"
+        placeholder="WAS, CAN, section, 24 V…"
+      /><label for="category">Application</label
+      ><select id="category">
+        <option value="">All applications</option>
+      </select>
+      <p id="count" aria-live="polite"></p>
+      <nav id="records" aria-label="Catalog records"></nav>
+    </aside>
+    <article id="detail"></article>
+  </main>
+  <script id="catalog" type="application/json">
+    __CATALOG_DATA__
+  </script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("catalog").textContent);
+    const board = data.kind === "boards";
+    const definitions = new Map(data.capabilities.map((c) => [c.id, c]));
+    const detail = document.getElementById("detail");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    let selected =
+      decodeURIComponent(location.hash.slice(1)) || data.records[0]?.id;
+    document.title = board
+      ? "Board Capability Index"
+      : "Equipment Interface Index";
+    document.getElementById("heading").textContent = document.title;
+    document.getElementById("intro").textContent = board
+      ? "AgOpenNexus · Source-reviewed pin allocations for autosteer, rate and section-control boards. Select a board to inspect each connection and its evidence."
+      : "AgOpenNexus · Candidate equipment interfaces and published electrical requirements. Select an exact variant to review power, command and feedback needs.";
+    function node(tag, text, cls) {
+      const n = document.createElement(tag);
+      if (text !== undefined) n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    }
+    function link(text, url) {
+      const a = node("a", text);
+      a.href = url;
+      return a;
+    }
+    function application(record) {
+      return board ? record.category : record.application;
+    }
+    function searchText(record) {
+      const bindings = board ? record.connector.pins : record.requirements;
+      const parameters = bindings.flatMap((binding) => binding.parameters);
+      return (
+        JSON.stringify(record) +
+        " " +
+        parameters.map(parameterText).join(" ")
+      ).toLowerCase();
+    }
+    for (const value of [...new Set(data.records.map(application))].sort()) {
+      const option = node("option", value);
+      option.value = value;
+      category.append(option);
+    }
+    function sourceEntries(record) {
+      return Array.isArray(record.sources)
+        ? record.sources.map((s) => [s.id, s])
+        : Object.entries(record.sources);
+    }
+    function parameterText(p) {
+      const value =
+        p.value === null
+          ? "unknown"
+          : Array.isArray(p.value)
+            ? p.value.join("–")
+            : p.value;
+      return `${p.name.replaceAll("_", " ")} · ${value} ${p.unit} · ${p.kind}`;
+    }
+    function parameterList(parameters, parent, record) {
+      for (const p of parameters) {
+        parent.append(node("p", parameterText(p)));
+        if (p.conditions) parent.append(node("p", p.conditions, "muted"));
+        for (const id of p.source_ids) {
+          const source = sourceEntries(record).find(([key]) => key === id)?.[1];
+          if (source)
+            parent.append(
+              link(
+                `Source ${id}${source.locator ? " · " + source.locator : ""}`,
+                source.url,
+              ),
+            );
+        }
+      }
+    }
+    function show(record) {
+      detail.replaceChildren();
+      detail.append(node("h2", record.title));
+      detail.append(
+        node(
+          "p",
+          board
+            ? `${record.version} · ${record.connector.id} · ${record.connector.positions} positions · ${record.evidence_status}`
+            : `${record.manufacturer} · ${record.variant} · ${record.status}`,
+          "meta",
+        ),
+      );
+      detail.append(
+        node(
+          "p",
+          board
+            ? record.scope
+            : "Published values retain their stated operating conditions. Complete ordering options, startup behavior and installation qualification may remain open.",
+          "notice",
+        ),
+      );
+      if (board) {
+        detail.append(
+          node(
+            "p",
+            `Viewing orientation · ${record.connector.orientation.evidence}`,
+            "meta",
+          ),
+        );
+        const bar = node("div", undefined, "bar");
+        bar.append(
+          link("Open capability-box pinout", `pinouts/${record.id}.svg`),
+        );
+        detail.append(bar);
+        const panel = node("details");
+        panel.append(node("summary", "Capability-box pinout"));
+        const imageWrap = node("div", undefined, "pinout");
+        const img = node("img");
+        img.src = `pinouts/${record.id}.svg`;
+        img.alt = `Numerically ordered ${record.title} pins with source-reviewed capability boxes`;
+        imageWrap.append(img);
+        panel.append(imageWrap);
+        detail.append(panel);
+        if (record.firmware_discrepancy) {
+          detail.append(node("p", record.firmware_discrepancy.facts, "notice"));
+          detail.append(
+            link("Reviewed firmware", record.firmware_discrepancy.url),
+          );
+        }
+        detail.append(node("h3", "Shared pin groups and configuration"));
+        for (const group of record.capability_groups || []) {
+          const p = node("p");
+          p.append(
+            node(
+              "strong",
+              `${group.id} · ${group.capability} · pins ${group.pins.join(", ")}`,
+            ),
+            node("span", ` — ${group.conditions}`),
+          );
+          detail.append(p);
+        }
+        for (const item of record.assembly_conditions ||
+          record.shared_constraints ||
+          []) {
+          const p = node("p", item.detail, "meta");
+          detail.append(p);
+        }
+        if (record.current_annotation)
+          detail.append(
+            node(
+              "p",
+              `${record.current_annotation.value_A} A ${record.current_annotation.type} · ${record.current_annotation.finding}`,
+              "notice",
+            ),
+          );
+        detail.append(node("h3", "Field connector pins"));
+        const wrap = node("div", undefined, "table-wrap");
+        const table = node("table");
+        const head = node("tr");
+        for (const h of [
+          "Pin",
+          "Function and capabilities",
+          "Electrical evidence",
+        ])
+          head.append(node("th", h));
+        const thead = node("thead");
+        thead.append(head);
+        table.append(thead);
+        const body = node("tbody");
+        for (const pin of record.connector.pins) {
+          const row = node("tr");
+          row.append(node("td", String(pin.pin)));
+          const role = node("td");
+          role.append(node("strong", pin.label));
+          for (const id of pin.capabilities)
+            role.append(
+              node("div", `${id} · ${definitions.get(id).label}`, "chip"),
+            );
+          if (pin.mode_functions)
+            for (const [mode, label] of Object.entries(pin.mode_functions))
+              role.append(
+                node("p", `${mode.replaceAll("_", " ")} → ${label}`, "muted"),
+              );
+          const evidence = node("td");
+          evidence.append(node("p", pin.fact));
+          parameterList(pin.parameters, evidence, record);
+          for (const ref of pin.evidence) {
+            const source = record.sources[ref.source];
+            const a = link(`${ref.source} · ${ref.locator}`, source.url);
+            a.className = "source";
+            evidence.append(a);
+          }
+          row.append(role, evidence);
+          body.append(row);
+        }
+        table.append(body);
+        wrap.append(table);
+        detail.append(wrap);
+      } else {
+        detail.append(node("h3", "Required board capabilities"));
+        for (const requirement of record.requirements) {
+          const box = node("section");
+          box.append(
+            node("h3", requirement.role),
+            node(
+              "span",
+              `${requirement.capability} · ${definitions.get(requirement.capability).label}`,
+              "chip",
+            ),
+          );
+          parameterList(requirement.parameters, box, record);
+          detail.append(box);
+        }
+        if (record.unknowns.length) {
+          detail.append(node("h3", "Open electrical questions"));
+          const ul = node("ul");
+          for (const item of record.unknowns) ul.append(node("li", item));
+          detail.append(ul);
+        }
+        for (const note of record.notes) detail.append(node("p", note, "meta"));
+      }
+      detail.append(node("h3", "Sources"));
+      for (const [id, source] of sourceEntries(record)) {
+        const p = node("p");
+        p.append(link(id, source.url));
+        if (source.locator) p.append(node("span", ` · ${source.locator}`));
+        if (source.commit)
+          p.append(node("span", ` · ${source.commit.slice(0, 12)}`, "muted"));
+        detail.append(p);
+      }
+      const raw = node("details");
+      raw.append(
+        node("summary", "Full record, resource groups and assembly conditions"),
+        node("pre", JSON.stringify(record, null, 2)),
+      );
+      detail.append(raw);
+    }
+    function refresh() {
+      const query = search.value.trim().toLowerCase();
+      const matches = data.records.filter(
+        (r) =>
+          (!category.value || application(r) === category.value) &&
+          searchText(r).includes(query),
+      );
+      const nav = document.getElementById("records");
+      nav.replaceChildren();
+      document.getElementById("count").textContent =
+        `${matches.length} of ${data.records.length} records`;
+      if (!matches.some((r) => r.id === selected)) selected = matches[0]?.id;
+      for (const r of matches) {
+        const button = node("button");
+        button.type = "button";
+        button.setAttribute("aria-current", String(r.id === selected));
+        button.append(node("strong", r.title), node("small", application(r)));
+        button.onclick = () => {
+          selected = r.id;
+          history.replaceState(null, "", "#" + encodeURIComponent(selected));
+          refresh();
+        };
+        nav.append(button);
+      }
+      const record = matches.find((r) => r.id === selected);
+      if (record) show(record);
+      else {
+        detail.replaceChildren(
+          node(
+            "p",
+            "No matching records. Try a capability ID or equipment model.",
+            "empty",
+          ),
+        );
+      }
+    }
+    search.addEventListener("input", refresh);
+    category.addEventListener("change", refresh);
+    window.addEventListener("hashchange", () => {
+      selected = decodeURIComponent(location.hash.slice(1));
+      refresh();
+    });
+    refresh();
+  </script>
+</html>
