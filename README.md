@@ -14,6 +14,8 @@ The board catalog indexes per-contact roles, complete pin groups and assembly co
 
 ## Validate and regenerate
 
+[Electrical load cases for UFC coverage](docs/ufc-load-cases.md) collects the indexed section, rate, autosteer and GNSS current/voltage cases with their source conditions.
+
 ```powershell
 python tools/catalog.py
 python tools/catalog.py --check
