@@ -154,6 +154,16 @@
       "category": "protocol"
     },
     {
+      "id": "PI-IO-LINK",
+      "label": "IO-Link master-device interface",
+      "category": "protocol"
+    },
+    {
+      "id": "SV-PRESSURE",
+      "label": "Pressure measurement service",
+      "category": "service"
+    },
+    {
       "id": "SV-NAVIGATION",
       "label": "Navigation data service",
       "category": "service"
@@ -194,6 +204,10 @@
     {
       "name": "bit_rate",
       "dimension": "bandwidth"
+    },
+    {
+      "name": "process_cycle_time",
+      "dimension": "time"
     }
   ]
 }

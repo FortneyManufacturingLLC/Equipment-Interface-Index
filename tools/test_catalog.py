@@ -7,6 +7,33 @@ import unittest
 import catalog
 
 
+class PressureFlowProfileTests(unittest.TestCase):
+    def setUp(self):
+        records = catalog.load(catalog.ROOT / 'data/equipment.json')['records']
+        self.pressure = next(record for record in records if record['id'] == 'EQ-IFM-01')
+        self.flow = next(record for record in records if record['id'] == 'EQ-IFM-02')
+
+    def test_two_wire_loop_burden_and_contact_variant(self):
+        claim = next(claim for claim in self.pressure['capability_contract']['requests'] if claim['id'] == 'loop-input')
+        self.assertIn('pin2', claim['endpoint'])
+        self.assertEqual(claim['attributes']['receiver_burden_ohm_at_12V_max'], 160)
+        self.assertEqual(claim['attributes']['receiver_burden_ohm_at_24V_max'], 720)
+
+    def test_each_flow_output_has_its_own_exclusive_modes(self):
+        contract = self.flow['capability_contract']
+        for profiles in [['analog-current', 'analog-voltage'], ['pulse', 'iolink']]:
+            self.assertEqual(catalog.CONTRACTS.validate_selection(contract, profiles)['status'], 'invalid')
+        self.assertEqual(catalog.CONTRACTS.validate_selection(contract, ['analog-current', 'pulse'])['status'], 'valid')
+
+    def test_transport_cycle_does_not_replace_measurement_response(self):
+        contract = self.flow['capability_contract']
+        request = next(claim for claim in contract['requests'] if claim['capability'] == 'PI-IO-LINK')
+        self.assertEqual(request['metrics'][1]['minimum'], 5)
+        offer = next(claim for claim in contract['offers'] if claim['id'] == 'flow-iolink')
+        self.assertEqual(offer['parameters'][0]['value'], 0.15)
+        self.assertTrue(all(metric['mode'] == 'unknown' for metric in offer['metrics']))
+
+
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.kind = 'boards' if (catalog.ROOT / 'data/boards.json').exists() else 'equipment'

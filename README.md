@@ -4,9 +4,11 @@
 
 Source-backed electrical needs of equipment connected to agricultural controllers, including section valves, rate valves, flow sensors, electric autosteer motors and hydraulic coils.
 
-The catalog contains 19 candidate equipment records. Each record preserves exact known variant, separate power and command roles, voltage windows, operating conditions, current semantics and remaining electrical questions. Operating profiles describe the selected interface configuration. Autosteer research includes a Phidgets motor, HydraForce coil voltage options, Honeywell RTY060LVEAX/RTY060HVEAX wheel-angle sensor candidates and three GNSS receiver variants. GNSS profiles separate receiver update ceilings, delivered-message service rates, UART bit rates and I2C bus rates. [GNSS transport evidence](docs/gnss-transports.md)
+The catalog contains 21 candidate equipment records. Each record preserves exact known variant, separate power and command roles, voltage windows, operating conditions, current semantics and remaining electrical questions. Operating profiles describe the selected interface configuration. Autosteer research includes a Phidgets motor, HydraForce coil voltage options, Honeywell RTY060LVEAX/RTY060HVEAX wheel-angle sensor candidates and three GNSS receiver variants. GNSS profiles separate receiver update ceilings, delivered-message service rates, UART bit rates and I2C bus rates. [GNSS transport evidence](docs/gnss-transports.md)
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. Search by model, application, capability ID or electrical claim.
+
+The [pressure and flow input-conditioning cases](docs/pressure-flow-interfaces.md) add exact PT5404 current-loop burden limits and SM6000 analog, pulse and IO-Link alternatives with shared-contact constraints.
 
 `data/equipment.json` owns equipment facts and connection requirements. `reference/capabilities.json` is a locked snapshot from Capability Contracts. `reference/contracts.lock.json` pins the registry, runtime, schemas and version by exact commit and hashes. [Contract integration and profile queries](docs/capability-contracts.md)
 

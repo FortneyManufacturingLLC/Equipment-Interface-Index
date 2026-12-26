@@ -7000,6 +7000,1029 @@
           "shared_resources": []
         }
       }
+    },
+    {
+      "id": "EQ-IFM-01",
+      "title": "ifm PT5404 two-wire pressure transmitter",
+      "category": "pressure-sensor",
+      "application": "rate-control and steering-kickout candidate",
+      "manufacturer": "ifm",
+      "variant": "PT5404, PT-010-SEG14-A-ZVG/US/W, datasheet PT5404-01 dated13.04.2023",
+      "status": "candidate",
+      "sources": [
+        {
+          "id": "IFM-DS",
+          "url": "https://media.ifm.com/dam/f36c181f-e6cb-4b49-be10-4a6723bf11ab/Original/PT5404-01_EN-GB.pdf",
+          "sha256": "06b47509f14fa9bb496f67a05fc99a3bc12459299e39d45b7a5de3240264fe35",
+          "locator": "pp1–2 electrical data, loop load and analog response; p3 exact two-contact M12 pin diagram"
+        }
+      ],
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "M12 pin1 BN L+ loop excitation",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": [
+                8.5,
+                36
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "Device excitation range. Total loop burden and wiring loss must satisfy the manufacturer load equation.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "supply_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "maximum_unknown",
+              "conditions": "The4–20mA signal span supplies no all-condition fault/startup supply-current maximum.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "AI-CURRENT-LOOP",
+          "role": "M12 pin2 WH OUT to controller loop receiver/return",
+          "parameters": [
+            {
+              "name": "signal_current",
+              "value": [
+                4,
+                20
+              ],
+              "unit": "mA",
+              "kind": "published_signal_range",
+              "conditions": "Two-wire analog pressure signal,0–10bar measurement range.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "step_response_duration",
+              "value": 1,
+              "unit": "ms",
+              "kind": "published_step_response",
+              "conditions": "Analog step response specification. This establishes no delivered sampling or data-age guarantee.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        }
+      ],
+      "unknowns": [
+        "Installed controller burden, cable resistance, excitation tolerance and fault current",
+        "Guaranteed fresh measurement update, latency and data age",
+        "Harness viewing orientation and controller surge/protection implementation"
+      ],
+      "notes": [
+        "Exact PT5404 pin1=L+,pin2=OUT. The manufacturer lists a different PT53xx option with OUT onpin3. These variants require different wiring.",
+        "Loop load limit is(Ub−8.5V)/21.5mA. Manufacturer examples are0ohm at8.5V,160ohm at12V and720ohm at24V. A hypothetical250ohm receiver exceeds the published12V load allowance. Include total wiring/receiver burden.",
+        "A two-wire loop has no separate sensor ground conductor. The receiving current path returns through the controller receiver and supply return."
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "pressure-current",
+            "capability": "SV-PRESSURE",
+            "endpoint": "M12.2",
+            "parameters": [
+              {
+                "name": "step_response_duration",
+                "value": 1,
+                "unit": "ms",
+                "kind": "published_step_response",
+                "conditions": "Datasheet analog step response. Delivered sampling/update guarantee remains unknown.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "analog-current-loop",
+              "data_fields": [
+                "relative-pressure"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Published device characteristics. Response time and transport cycle describe separate quantities. Fresh delivered measurement timing remains unknown."
+          }
+        ],
+        "requests": [
+          {
+            "id": "loop-power",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "M12 pin1 BN L+ loop excitation",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  8.5,
+                  36
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "Device excitation range. Total loop burden and wiring loss must satisfy the manufacturer load equation.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "maximum_unknown",
+                "conditions": "The4–20mA signal span supplies no all-condition fault/startup supply-current maximum.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "loop-input",
+            "capability": "AI-CURRENT-LOOP",
+            "endpoint": "M12 pin2 WH OUT to controller loop receiver/return",
+            "parameters": [
+              {
+                "name": "signal_current",
+                "value": [
+                  4,
+                  20
+                ],
+                "unit": "mA",
+                "kind": "published_signal_range",
+                "conditions": "Two-wire analog pressure signal,0–10bar measurement range.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "step_response_duration",
+                "value": 1,
+                "unit": "ms",
+                "kind": "published_step_response",
+                "conditions": "Analog step response specification. This establishes no delivered sampling or data-age guarantee.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "topology": "two-wire-loop",
+              "receiver_burden_ohm_at_12V_max": 160,
+              "receiver_burden_ohm_at_24V_max": 720,
+              "loop_load_equation": "Rmax=(Ub-8.5V)/0.0215A"
+            },
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "two-wire-loop",
+            "label": "Two-wire4–20mA pressure candidate",
+            "offer_ids": [
+              "pressure-current"
+            ],
+            "request_ids": [
+              "loop-power",
+              "loop-input"
+            ],
+            "conditions": "Select excitation and total loop burden together. Pin1 supplies the loop and pin2 returns through a qualified receiver. Pressure range0–10bar. All-condition and timing qualification remain open.",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
+    },
+    {
+      "id": "EQ-IFM-02",
+      "title": "ifm SM6000 magnetic-inductive flow meter",
+      "category": "flow-sensor",
+      "application": "rate-control",
+      "manufacturer": "ifm",
+      "variant": "SM6000, SMR12GGXFRKG/US-100, datasheet SM6000-03 dated13.04.2023",
+      "status": "candidate",
+      "sources": [
+        {
+          "id": "IFM-DS",
+          "url": "https://media.ifm.com/dam/8444924b-7af3-453a-9a67-2825bc397287/Original/SM6000-03_EN-GB.pdf",
+          "sha256": "c64a01c11540473ecad889f6cb88b065c28142eba3e53b176e63817e8fe1252d",
+          "locator": "p1 supply/current/startup; p2 analog/switching/pulse data; p3 response and IO-Link; pp4–5 connector/wiring and physical OUT1/OUT2 mode allocation"
+        }
+      ],
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "M12 pin1 BN L+ sensor supply",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": [
+                18,
+                30
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "SELV/PELV supply. A nominal12V rail does not satisfy the published operating window.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "supply_current",
+              "value": 95,
+              "unit": "mA",
+              "kind": "published_at_24V",
+              "conditions": "Datasheet current consumption at24V. No all-condition maximum or additional output-load inclusion is stated.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "power_on_delay_duration",
+              "value": 5,
+              "unit": "s",
+              "kind": "published_power_on_delay",
+              "conditions": "Power-on delay supplies no inrush magnitude/duration.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "M12 pin3 BU L- common return",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Include device consumption and selected output return paths.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "AI-CURRENT-LOOP",
+          "role": "M12 pin2 WH OUT2 configured4–20mA input at controller",
+          "parameters": [
+            {
+              "name": "signal_current",
+              "value": [
+                4,
+                20
+              ],
+              "unit": "mA",
+              "kind": "published_scalable_signal",
+              "conditions": "OUT2 analog current mode,maximum receiver load500ohm.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "AI-VOLTAGE",
+          "role": "M12 pin2 WH OUT2 configured0–10V input at controller",
+          "parameters": [
+            {
+              "name": "signal_voltage",
+              "value": [
+                0,
+                10
+              ],
+              "unit": "V",
+              "kind": "published_scalable_signal",
+              "conditions": "OUT2 analog voltage mode,minimum receiver load2000ohm.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "DI-PULSE",
+          "role": "M12 pin4 BK OUT1 pulse to controller counter",
+          "parameters": [
+            {
+              "name": "output_pulse_duration",
+              "value": [
+                0.01,
+                2
+              ],
+              "unit": "s",
+              "kind": "published_configurable_range",
+              "conditions": "Quantity-meter pulse duration. A maximum frequency or duty cycle is not established.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "output_switch_voltage_drop",
+              "value": 2,
+              "unit": "V",
+              "kind": "published_maximum",
+              "conditions": "Switching output PNP/NPN design. Select polarity and receiver loading.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            },
+            {
+              "name": "output_load_current",
+              "value": 200,
+              "unit": "mA",
+              "kind": "published_output_rating",
+              "conditions": "Output switching capacity. This is not required controller drive current or guaranteed total sensor-supply current.",
+              "source_ids": [
+                "IFM-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-IO-LINK",
+          "role": "M12 pin4 BK OUT1 C/Q connected to controller IO-Link master",
+          "parameters": []
+        }
+      ],
+      "unknowns": [
+        "Exact configured OUT1/OUT2 modes, pulse scaling/polarity, analog scaling and master/receiver circuit",
+        "Guaranteed delivered fresh flow update, latency and data age",
+        "All-condition input current, output-load contribution and startup inrush",
+        "Exact IO-Link IODD/process-data mapping and concurrent-mode qualification"
+      ],
+      "notes": [
+        "M12 pin1 BN=L+,pin3 BU=L-,pin4 BK=OUT1,pin2 WH=OUT2. OUT1 pulse and IO-Link share one contact. OUT2 current and voltage modes share another contact.",
+        "OUT1/OUT2 may expose independent configured functions. The profile constraints prevent selecting two functions on one contact while joint device/host configuration remains candidate evidence.",
+        "Flow range0.1–25L/min with conductive liquids≥20uS/cm and viscosity<70mm²/s at40C. Fluid/process installation must satisfy manufacturer conditions.",
+        "Published flow response0.15s atdAP=0,T19,programmable damping0–5s and switch delay0–50s. IO-Link minimum process cycle5ms and COM2 bitrate38400bit/s describe transport. Fresh physical flow bandwidth remains separate.",
+        "Output-load ratings and device current consumption are separate published fields. Their combined supply envelope remains unresolved."
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "flow-analog-current",
+            "capability": "SV-FLOW-RATE",
+            "endpoint": "M12.2",
+            "parameters": [
+              {
+                "name": "flow_response_duration",
+                "value": 0.15,
+                "unit": "s",
+                "kind": "published_response",
+                "conditions": "Flow monitoring atdAP=0,T19. Fresh measurement/update bounds require complete configuration.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "analog-current-loop",
+              "data_fields": [
+                "flow-rate"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Published device characteristics. Response time and transport cycle describe separate quantities. Fresh delivered measurement timing remains unknown."
+          },
+          {
+            "id": "flow-analog-voltage",
+            "capability": "SV-FLOW-RATE",
+            "endpoint": "M12.2",
+            "parameters": [
+              {
+                "name": "flow_response_duration",
+                "value": 0.15,
+                "unit": "s",
+                "kind": "published_response",
+                "conditions": "Flow monitoring atdAP=0,T19. Fresh measurement/update bounds require complete configuration.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "analog-voltage",
+              "data_fields": [
+                "flow-rate"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Published device characteristics. Response time and transport cycle describe separate quantities. Fresh delivered measurement timing remains unknown."
+          },
+          {
+            "id": "flow-pulse",
+            "capability": "SV-FLOW-RATE",
+            "endpoint": "M12.4",
+            "parameters": [
+              {
+                "name": "flow_response_duration",
+                "value": 0.15,
+                "unit": "s",
+                "kind": "published_response",
+                "conditions": "Flow monitoring atdAP=0,T19. Fresh measurement/update bounds require complete configuration.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "output_pulse_duration",
+                "value": [
+                  0.01,
+                  2
+                ],
+                "unit": "s",
+                "kind": "published_configurable_range",
+                "conditions": "Pulse width is separate from output event rate, which depends on flow/scaling.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "pulse",
+              "data_fields": [
+                "flow-rate"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Published device characteristics. Response time and transport cycle describe separate quantities. Fresh delivered measurement timing remains unknown."
+          },
+          {
+            "id": "flow-iolink",
+            "capability": "SV-FLOW-RATE",
+            "endpoint": "M12.4",
+            "parameters": [
+              {
+                "name": "flow_response_duration",
+                "value": 0.15,
+                "unit": "s",
+                "kind": "published_response",
+                "conditions": "Flow monitoring atdAP=0,T19. Fresh measurement/update bounds require complete configuration.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "minimum_process_cycle_duration",
+                "value": 5,
+                "unit": "ms",
+                "kind": "published_minimum",
+                "conditions": "IO-Link minimum process cycle. Physical flow response remains150ms in the stated condition.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "IO-Link",
+              "data_fields": [
+                "flow-rate"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Delivered fresh measurement timing requires exact configuration and assembly verification.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Published device characteristics. Response time and transport cycle describe separate quantities. Fresh delivered measurement timing remains unknown."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "M12 pin1 BN L+ sensor supply",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  18,
+                  30
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "SELV/PELV supply. A nominal12V rail does not satisfy the published operating window.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": 95,
+                "unit": "mA",
+                "kind": "published_at_24V",
+                "conditions": "Datasheet current consumption at24V. No all-condition maximum or additional output-load inclusion is stated.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "power_on_delay_duration",
+                "value": 5,
+                "unit": "s",
+                "kind": "published_power_on_delay",
+                "conditions": "Power-on delay supplies no inrush magnitude/duration.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "M12 pin3 BU L- common return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Include device consumption and selected output return paths.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "request-3",
+            "capability": "AI-CURRENT-LOOP",
+            "endpoint": "M12 pin2 WH OUT2 configured4–20mA input at controller",
+            "parameters": [
+              {
+                "name": "signal_current",
+                "value": [
+                  4,
+                  20
+                ],
+                "unit": "mA",
+                "kind": "published_scalable_signal",
+                "conditions": "OUT2 analog current mode,maximum receiver load500ohm.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "receiver_load_max_ohm": 500
+            },
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "request-4",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "M12 pin2 WH OUT2 configured0–10V input at controller",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": [
+                  0,
+                  10
+                ],
+                "unit": "V",
+                "kind": "published_scalable_signal",
+                "conditions": "OUT2 analog voltage mode,minimum receiver load2000ohm.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "receiver_load_min_ohm": 2000
+            },
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "request-5",
+            "capability": "DI-PULSE",
+            "endpoint": "M12 pin4 BK OUT1 pulse to controller counter",
+            "parameters": [
+              {
+                "name": "output_pulse_duration",
+                "value": [
+                  0.01,
+                  2
+                ],
+                "unit": "s",
+                "kind": "published_configurable_range",
+                "conditions": "Quantity-meter pulse duration. A maximum frequency or duty cycle is not established.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "output_switch_voltage_drop",
+                "value": 2,
+                "unit": "V",
+                "kind": "published_maximum",
+                "conditions": "Switching output PNP/NPN design. Select polarity and receiver loading.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "output_load_current",
+                "value": 200,
+                "unit": "mA",
+                "kind": "published_output_rating",
+                "conditions": "Output switching capacity. This is not required controller drive current or guaranteed total sensor-supply current.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "output_polarity_choices": [
+                "PNP",
+                "NPN"
+              ],
+              "selected_polarity": "pending"
+            },
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          },
+          {
+            "id": "request-6",
+            "capability": "PI-IO-LINK",
+            "endpoint": "M12 pin4 BK OUT1 C/Q connected to controller IO-Link master",
+            "parameters": [],
+            "attributes": {
+              "role": "master",
+              "transmission_type": "COM2",
+              "revision": "1.1",
+              "master_port_type": "A"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 38400,
+                "maximum": 38400,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "IO-Link COM2 physical transport. This is not a UART8N1 interface.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              },
+              {
+                "name": "process_cycle_time",
+                "minimum": 5,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "configurable",
+                "conditions": "Device minimum process cycle. Actual master schedule and fresh physical measurement timing remain unresolved.",
+                "source_ids": [
+                  "IFM-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "conditions": "Exact manufacturer interface and selected profile. Controller conditioning, wiring, protection and loading require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "analog-current",
+            "label": "OUT2 current mode",
+            "offer_ids": [
+              "flow-analog-current"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "Select actual device function, receiver/master and process conditions. Shared contacts constrain modes. Joint electrical loading and delivered timing remain unqualified.",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "analog-voltage",
+            "label": "OUT2 voltage mode",
+            "offer_ids": [
+              "flow-analog-voltage"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-4"
+            ],
+            "conditions": "Select actual device function, receiver/master and process conditions. Shared contacts constrain modes. Joint electrical loading and delivered timing remain unqualified.",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "pulse",
+            "label": "OUT1 quantity pulse mode",
+            "offer_ids": [
+              "flow-pulse"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-5"
+            ],
+            "conditions": "Select actual device function, receiver/master and process conditions. Shared contacts constrain modes. Joint electrical loading and delivered timing remain unqualified.",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "iolink",
+            "label": "OUT1 IO-Link mode",
+            "offer_ids": [
+              "flow-iolink"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-6"
+            ],
+            "conditions": "Select actual device function, receiver/master and process conditions. Shared contacts constrain modes. Joint electrical loading and delivered timing remain unqualified.",
+            "source_ids": [
+              "IFM-DS"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "OUT2-analog-function",
+              "profile_ids": [
+                "analog-current",
+                "analog-voltage"
+              ],
+              "max_selected": 1
+            },
+            {
+              "id": "OUT1-function",
+              "profile_ids": [
+                "pulse",
+                "iolink"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     }
   ],
   "contracts_schema_version": 1
