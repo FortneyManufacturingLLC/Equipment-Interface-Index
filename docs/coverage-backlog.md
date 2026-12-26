@@ -1,8 +1,8 @@
 # Equipment coverage and next research
 
-The catalog contains 19 candidate profiles, including TeeJet section and regulating actuators, KZValve actuator options, HydraForce coil voltage options, a TeeJet flowmeter family, a Phidgets steering motor and two exact Honeywell rotary position sensors, and three GNSS receiver variants.
+The catalog contains 19 candidate equipment records, including TeeJet section and regulating actuators, KZValve actuator options, HydraForce coil voltage options, a TeeJet flowmeter family, a Phidgets steering motor, two exact Honeywell rotary position sensors and three GNSS receiver variants.
 
-Each profile retains manufacturer variant, separate connection roles and published electrical semantics. Permanent load current, command current and return path require their own review. Unknown startup, stall, pulse timing and harness details remain open in the records.
+Each record retains manufacturer variant, separate connection roles and published electrical semantics. Operating profiles select the active interface. Permanent load current, command current and return path require their own review. Unknown startup, stall, pulse timing and harness details remain open in the records.
 
 ## Section-control actuator detail
 
