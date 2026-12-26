@@ -1,6 +1,6 @@
 # Shared capability contracts
 
-Capability Contracts owns capability ID meanings, metric dimensions, offered/requested claim schemas, operating-profile rules and the shared validation/matching runtime. Both reference indexes pin version 0.1.0 at `945ac6b294898c7440053e98b2691c8c35ccd146`. [Shared source](https://github.com/NexusCommons/Capability-Contracts/tree/945ac6b294898c7440053e98b2691c8c35ccd146)
+Capability Contracts owns capability ID meanings, metric dimensions, offered/requested claim schemas, operating-profile rules and the shared validation/matching runtime. Both reference indexes pin version 0.1.0 at `90750fc7126af9bcb2dc3758ef9ec8ea19b324fa`. [Shared source](https://github.com/NexusCommons/Capability-Contracts/tree/90750fc7126af9bcb2dc3758ef9ec8ea19b324fa)
 
 `reference/contracts.lock.json` records the source repository, exact commit, version and SHA-256 of every distributed file. Each index keeps its historical registry path as a locked compatibility snapshot. The vendored runtime and schemas live under `reference/contracts/`. Normal catalog validation verifies the bundle before executing its runtime and works offline.
 
@@ -10,7 +10,7 @@ Edit definitions and behavior in Capability Contracts, commit and review that so
 
 ```powershell
 git clone --branch codex/initial-contracts https://github.com/NexusCommons/Capability-Contracts ../Capability-Contracts
-python tools/sync_contracts.py --source ../Capability-Contracts --commit 945ac6b294898c7440053e98b2691c8c35ccd146
+python tools/sync_contracts.py --source ../Capability-Contracts --commit 90750fc7126af9bcb2dc3758ef9ec8ea19b324fa
 ```
 
 The synchronization command reads committed Git blobs, so local uncommitted source edits cannot enter the pinned bundle. Commit the resulting snapshot, lock and regenerated site together. Existing registry IDs retain their meanings.

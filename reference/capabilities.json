@@ -119,6 +119,11 @@
       "category": "special"
     },
     {
+      "id": "SP-UNRESOLVED",
+      "label": "Contact function unresolved",
+      "category": "special"
+    },
+    {
       "id": "IO-LOGIC",
       "label": "Configurable logic-level I/O",
       "category": "communications"

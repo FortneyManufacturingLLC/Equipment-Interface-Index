@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/NexusCommons/Capability-Contracts",
-  "commit": "945ac6b294898c7440053e98b2691c8c35ccd146",
+  "commit": "90750fc7126af9bcb2dc3758ef9ec8ea19b324fa",
   "version": "0.1.0",
   "registry": "reference/capabilities.json",
   "runtime": "reference/contracts/src/capability_contracts.py",
@@ -9,7 +9,7 @@
     {
       "path": "reference/capabilities.json",
       "source_path": "data/capabilities.json",
-      "sha256": "a58e634b059fac799d70d2cd257f7bd1f634c6f69b76a574bdd75d6b03464bee"
+      "sha256": "37ca41a58df14f00f9b806df96793b6985b2af9f70c0dcd7344984b54044dcc0"
     },
     {
       "path": "reference/contracts/src/capability_contracts.py",

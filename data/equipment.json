@@ -63,6 +63,46 @@
               "source_ids": [
                 "TJ-V"
               ]
+            },
+            {
+              "name": "load_condition_current",
+              "value": 1.7,
+              "unit": "A",
+              "kind": "published_load_condition",
+              "conditions": "Printed p144 B-style shutoff/control motor family statement, 12 VDC system, 40 in-lb motor torque. This load case is separate from the nominal 1.1 A table entry at 13.8 VDC.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "running_current_upper_limit",
+              "value": 2,
+              "unit": "A",
+              "kind": "published_exclusive_upper_limit",
+              "conditions": "Printed p144 states current draw less than 2 A for B-style shutoff/control motors. Load/duty envelope and startup/stall coverage are unspecified. The bound is exclusive.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "shutoff_duration",
+              "value": 0.7,
+              "unit": "s",
+              "kind": "published_mechanical_response",
+              "conditions": "Printed p144 344B-series 22 RPM shutoff motors, nominal 12 VDC system. Mechanical shutoff time, with no guaranteed controller-to-flow latency or command refresh frequency.",
+              "source_ids": [
+                "TJ-V"
+              ]
+            },
+            {
+              "name": "protection_reset_power_off_duration",
+              "value": 20,
+              "unit": "s",
+              "kind": "published_reset_instruction",
+              "conditions": "Printed p144 internal resettable-fuse description instructs disconnecting motor power for 20 seconds to reset. This timing establishes no current capacity.",
+              "source_ids": [
+                "TJ-V"
+              ]
             }
           ]
         },
@@ -114,7 +154,7 @@
           "id": "TJ-V",
           "url": "https://www.teejet.com/-/media/dam/agricultural/usa/sales-material/catalog/cat52-us_11-valves_manifolds.pdf",
           "sha256": "d2cd3c7e81dc8585bd3719f19b3ca5222290e6e05383e5ed58f43b1d1f9a221c",
-          "locator": "printed pp144-145, PDF pages1-2"
+          "locator": "printed p144/PDF1 B-style shutoff/control current/response paragraph, internal-fuse reset instruction and positively switched BEC red/black/white wiring diagram; printed p145/PDF2 motor ordering and nominal current table"
         }
       ],
       "unknowns": [
@@ -122,11 +162,16 @@
         "Startup current and duration",
         "Stall current",
         "Temperature and duty envelope",
-        "Command-loss and power-loss state"
+        "Command-loss and power-loss state",
+        "Guaranteed command refresh frequency and controller-to-flow shutoff latency",
+        "Simultaneous-section startup and return-path loading envelope"
       ],
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
-        "Candidate electrical requirements require board-specific qualification."
+        "Candidate electrical requirements require board-specific qualification.",
+        "Manufacturer p144 positively switched BEC wiring diagram maps red to permanent battery positive, black to battery return and white to switched positive command through an SPST switch. Harness cavity numbers and viewing face remain unresolved.",
+        "Published 0.7 s shutoff response for the 344B-series 22 RPM motor is a mechanical response. Command-update frequency, maximum end-to-end section-control latency and flow-closure verification remain unresolved.",
+        "The family statement gives 1.7 A at 40 in-lb and less than 2 A current draw. The nominal table lists 1.1 A at 13.8 VDC. These distinct source conditions remain separate. Startup/stall envelopes and command-lead current remain unknown."
       ],
       "capability_contract": {
         "schema_version": 1,
@@ -186,15 +231,57 @@
                 "source_ids": [
                   "TJ-V"
                 ]
+              },
+              {
+                "name": "load_condition_current",
+                "value": 1.7,
+                "unit": "A",
+                "kind": "published_load_condition",
+                "conditions": "Printed p144 B-style shutoff/control motor family statement, 12 VDC system, 40 in-lb motor torque. This load case is separate from the nominal 1.1 A table entry at 13.8 VDC.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "running_current_upper_limit",
+                "value": 2,
+                "unit": "A",
+                "kind": "published_exclusive_upper_limit",
+                "conditions": "Printed p144 states current draw less than 2 A for B-style shutoff/control motors. Load/duty envelope and startup/stall coverage are unspecified. The bound is exclusive.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "shutoff_duration",
+                "value": 0.7,
+                "unit": "s",
+                "kind": "published_mechanical_response",
+                "conditions": "Printed p144 344B-series 22 RPM shutoff motors, nominal 12 VDC system. Mechanical shutoff time, with no guaranteed controller-to-flow latency or command refresh frequency.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "protection_reset_power_off_duration",
+                "value": 20,
+                "unit": "s",
+                "kind": "published_reset_instruction",
+                "conditions": "Printed p144 internal resettable-fuse description instructs disconnecting motor power for 20 seconds to reset. This timing establishes no current capacity.",
+                "source_ids": [
+                  "TJ-V"
+                ]
               }
             ],
-            "attributes": {},
+            "attributes": {
+              "wire_color": "red"
+            },
             "metrics": [],
             "evidence_status": "candidate",
             "source_ids": [
               "TJ-V"
             ],
-            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification. Manufacturer p144 positively switched BEC wiring diagram maps red to permanent battery positive, black to battery return and white to switched positive command through an SPST switch. Harness cavity numbers and viewing face remain unresolved. Published 0.7 s shutoff response for the 344B-series 22 RPM motor is a mechanical response. Command-update frequency, maximum end-to-end section-control latency and flow-closure verification remain unresolved. The family statement gives 1.7 A at 40 in-lb and less than 2 A current draw. The nominal table lists 1.1 A at 13.8 VDC. These distinct source conditions remain separate. Startup/stall envelopes and command-lead current remain unknown."
           },
           {
             "id": "request-2",
@@ -212,13 +299,15 @@
                 ]
               }
             ],
-            "attributes": {},
+            "attributes": {
+              "wire_color": "black"
+            },
             "metrics": [],
             "evidence_status": "candidate",
             "source_ids": [
               "TJ-V"
             ],
-            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification. Manufacturer p144 positively switched BEC wiring diagram maps red to permanent battery positive, black to battery return and white to switched positive command through an SPST switch. Harness cavity numbers and viewing face remain unresolved. Published 0.7 s shutoff response for the 344B-series 22 RPM motor is a mechanical response. Command-update frequency, maximum end-to-end section-control latency and flow-closure verification remain unresolved. The family statement gives 1.7 A at 40 in-lb and less than 2 A current draw. The nominal table lists 1.1 A at 13.8 VDC. These distinct source conditions remain separate. Startup/stall envelopes and command-lead current remain unknown."
           },
           {
             "id": "request-3",
@@ -246,13 +335,38 @@
                 ]
               }
             ],
-            "attributes": {},
-            "metrics": [],
+            "attributes": {
+              "wire_color": "white"
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Command refresh frequency is unspecified. Published mechanical shutoff time supplies no command-update requirement.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Published mechanical response supplies no guaranteed controller-to-flow closure bound.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
             "evidence_status": "candidate",
             "source_ids": [
               "TJ-V"
             ],
-            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification. Manufacturer p144 positively switched BEC wiring diagram maps red to permanent battery positive, black to battery return and white to switched positive command through an SPST switch. Harness cavity numbers and viewing face remain unresolved. Published 0.7 s shutoff response for the 344B-series 22 RPM motor is a mechanical response. Command-update frequency, maximum end-to-end section-control latency and flow-closure verification remain unresolved. The family statement gives 1.7 A at 40 in-lb and less than 2 A current draw. The nominal table lists 1.1 A at 13.8 VDC. These distinct source conditions remain separate. Startup/stall envelopes and command-lead current remain unknown."
           }
         ],
         "operating_profiles": [
@@ -4114,6 +4228,2769 @@
               "HW-RTY-P",
               "HW-RTY-D",
               "HW-RTY-I"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
+    },
+    {
+      "id": "EQ-UB-01",
+      "title": "u-blox ZED-F9P-04B-01 GNSS module",
+      "category": "gnss-receiver",
+      "application": "autosteer-navigation",
+      "manufacturer": "u-blox",
+      "variant": "ZED-F9P-04B-01, HPG 1.32, bare LGA module",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "module VCC pins 33 and 34",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": [
+                2.7,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "VCC operating window, including the complete module power design.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "tracking_current",
+              "value": 85,
+              "unit": "mA",
+              "kind": "typical_tracking",
+              "conditions": "Table 16 indicative current, GPS+GLO+GAL+BDS, simulated signals, 25 degC. Actual load varies with firmware and application.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "acquisition_current",
+              "value": 90,
+              "unit": "mA",
+              "kind": "typical_acquisition",
+              "conditions": "Table 16 indicative current, GPS+GLO+GAL+BDS, simulated signals, 25 degC.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "acquisition_peak_current",
+              "value": 130,
+              "unit": "mA",
+              "kind": "indicative_peak",
+              "conditions": "Table 16 acquisition IPEAK for GPS+GLO+GAL+BDS. Table is indicative, duration unspecified.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "startup_unknown",
+              "conditions": "A guaranteed power-on inrush envelope and duration are absent from reviewed table.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "maximum_supply_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "maximum_unknown",
+              "conditions": "Indicative acquisition peak supplies no guaranteed all-condition maximum.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "module GND pins and central ground pads",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Whole assembly return must include module, antenna and connected peripheral loads.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART1 TXD pin 42 and RXD pin 43",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "Digital input low threshold, referenced to module GND.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 80,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Digital input high minimum is 0.8 times VCC.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Iol = 2 mA. This is a logic-level test condition.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Voh minimum is VCC minus 0.4 V at Ioh = 2 mA.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output voltage levels specified at 2 mA source/sink, separate from module supply current.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-I2C",
+          "role": "controller I2C host connected to module SDA pin 44 and SCL pin 45",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "Digital input low threshold, referenced to module GND.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 80,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Digital input high minimum is 0.8 times VCC.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Iol = 2 mA. This is a logic-level test condition.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.4,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Voh minimum is VCC minus 0.4 V at Ioh = 2 mA.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output voltage levels specified at 2 mA source/sink, separate from module supply current.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "backup supply V_BCKP pin 36",
+          "parameters": [
+            {
+              "name": "backup_supply_voltage",
+              "value": [
+                1.65,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            },
+            {
+              "name": "backup_supply_current",
+              "value": 0.045,
+              "unit": "mA",
+              "kind": "characterized_typical",
+              "conditions": "At 25 degC, VCC=0 and V_BCKP=3V.",
+              "source_ids": [
+                "UBX-F9P-DS"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "UBX-F9P-DS",
+          "url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+          "sha256": "88b3f1a46b64afc50b1b2c84ace29edbe0f3a74ddeb2d5ad02162a0c7c8bda7b",
+          "locator": "UBX-21044850 R05, p4 Table 2 maximum navigation rates and footnote 7; pp11-13 Table 12 pinout; pp14-15 Tables 15-16 electrical/current; pp16-19 interfaces and Table 23"
+        },
+        {
+          "id": "UBX-F9P-IM",
+          "url": "https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf",
+          "sha256": "47aa1c77a7363b77c2746088cc97386a9af16758923525c42902d598fc9f5de2",
+          "locator": "UBX-18010802 R16, p2 applicable products; pp12-13 protocol/message configuration; pp35-36 primary/secondary navigation output; pp48-50 UART Table 28 and I2C registers"
+        }
+      ],
+      "unknowns": [
+        "Guaranteed delivered per-message rate, maximum latency and data age for the selected message mix and host schedule",
+        "Installed carrier input voltage, regulator losses, antenna consumption and thermal envelope",
+        "Guaranteed supply maximum, power-on inrush current and duration",
+        "Controller electrical qualification and selected pull-up/loading circuit",
+        "Concurrent UART1/I2C output bandwidth and receiver buffer qualification"
+      ],
+      "notes": [
+        "The module supply window applies to the bare module. Carrier-board input voltage requires its own source. V_BCKP pin 36 needs a separate backup-supply or tie-to-VCC design per manufacturer instructions.",
+        "UART1 and I2C can coexist with D_SEL left open or high. D_SEL low selects SPI on pins 42-45 and removes UART1/I2C availability. This entry has no SPI profile.",
+        "UART1 and I2C have the same documented UBX/NMEA/RTCM protocol availability. Navigation position, velocity and time fields are available through UBX-NAV-PVT after explicit message enablement. No UBX output messages are enabled by default.",
+        "The selected rate case is GPS+GLONASS+Galileo+BeiDou RTK, with a published maximum of 7 Hz. The same Table 2 gives PVT 9 Hz and RAW 15 Hz for this constellation set. Other constellation settings have different maxima. Maximum rates are measured with primary output only and secondary output disabled.",
+        "UART baud and I2C bus rate describe transport. Per-message delivered service rates also depend on receiver configuration, message size/mix, host polling and buffer capacity.",
+        "The two transport profiles expose the same navigation solution. Simultaneous selection establishes interface availability and leaves the joint message/bandwidth budget open. Neither profile creates an independent navigation engine.",
+        "UART1 candidate selects the documented default 38400 bit/s, 8N1. Supported discrete alternate rates are 9600, 19200, 57600, 115200, 230400, 460800 and 921600 bit/s. An alternate configuration requires its own explicit selection.",
+        "I2C candidate selects a host configured for 400 kbit/s Fast-mode. This bus setting is the published interface ceiling. Actual delivered message throughput remains unresolved."
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "navigation-uart1",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART1 pins 42/43",
+            "parameters": [
+              {
+                "name": "receiver_rtk_update_rate_maximum",
+                "value": 7,
+                "unit": "Hz",
+                "kind": "published_maximum",
+                "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "UBX",
+                "NMEA-0183"
+              ],
+              "data_fields": [
+                "position",
+                "velocity",
+                "time"
+              ],
+              "message_types": [
+                "UBX-NAV-PVT"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Guaranteed delivered message update bounds are unspecified for this transport/message mix.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "No guaranteed end-to-end latency bound in reviewed source.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UBX-F9P-DS",
+                  "UBX-F9P-IM"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration."
+          },
+          {
+            "id": "navigation-i2c",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "I2C pins 44/45",
+            "parameters": [
+              {
+                "name": "receiver_rtk_update_rate_maximum",
+                "value": 7,
+                "unit": "Hz",
+                "kind": "published_maximum",
+                "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "i2c",
+              "protocols": [
+                "UBX",
+                "NMEA-0183"
+              ],
+              "data_fields": [
+                "position",
+                "velocity",
+                "time"
+              ],
+              "message_types": [
+                "UBX-NAV-PVT"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Guaranteed delivered message update bounds are unspecified for this transport/message mix.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "No guaranteed end-to-end latency bound in reviewed source.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UBX-F9P-DS",
+                  "UBX-F9P-IM"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "module VCC pins 33 and 34",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  2.7,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "VCC operating window, including the complete module power design.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "tracking_current",
+                "value": 85,
+                "unit": "mA",
+                "kind": "typical_tracking",
+                "conditions": "Table 16 indicative current, GPS+GLO+GAL+BDS, simulated signals, 25 degC. Actual load varies with firmware and application.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "acquisition_current",
+                "value": 90,
+                "unit": "mA",
+                "kind": "typical_acquisition",
+                "conditions": "Table 16 indicative current, GPS+GLO+GAL+BDS, simulated signals, 25 degC.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "acquisition_peak_current",
+                "value": 130,
+                "unit": "mA",
+                "kind": "indicative_peak",
+                "conditions": "Table 16 acquisition IPEAK for GPS+GLO+GAL+BDS. Table is indicative, duration unspecified.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "startup_unknown",
+                "conditions": "A guaranteed power-on inrush envelope and duration are absent from reviewed table.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "maximum_supply_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "maximum_unknown",
+                "conditions": "Indicative acquisition peak supplies no guaranteed all-condition maximum.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "The module supply window applies to the bare module. Carrier-board input voltage requires its own source. V_BCKP pin 36 needs a separate backup-supply or tie-to-VCC design per manufacturer instructions. UART1 and I2C can coexist with D_SEL left open or high. D_SEL low selects SPI on pins 42-45 and removes UART1/I2C availability. This entry has no SPI profile. UART1 and I2C have the same documented UBX/NMEA/RTCM protocol availability. Navigation position, velocity and time fields are available through UBX-NAV-PVT after explicit message enablement. No UBX output messages are enabled by default. The selected rate case is GPS+GLONASS+Galileo+BeiDou RTK, with a published maximum of 7 Hz. The same Table 2 gives PVT 9 Hz and RAW 15 Hz for this constellation set. Other constellation settings have different maxima. Maximum rates are measured with primary output only and secondary output disabled. UART baud and I2C bus rate describe transport. Per-message delivered service rates also depend on receiver configuration, message size/mix, host polling and buffer capacity. The two transport profiles expose the same navigation solution. Simultaneous selection establishes interface availability and leaves the joint message/bandwidth budget open. Neither profile creates an independent navigation engine."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "module GND pins and central ground pads",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Whole assembly return must include module, antenna and connected peripheral loads.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "The module supply window applies to the bare module. Carrier-board input voltage requires its own source. V_BCKP pin 36 needs a separate backup-supply or tie-to-VCC design per manufacturer instructions. UART1 and I2C can coexist with D_SEL left open or high. D_SEL low selects SPI on pins 42-45 and removes UART1/I2C availability. This entry has no SPI profile. UART1 and I2C have the same documented UBX/NMEA/RTCM protocol availability. Navigation position, velocity and time fields are available through UBX-NAV-PVT after explicit message enablement. No UBX output messages are enabled by default. The selected rate case is GPS+GLONASS+Galileo+BeiDou RTK, with a published maximum of 7 Hz. The same Table 2 gives PVT 9 Hz and RAW 15 Hz for this constellation set. Other constellation settings have different maxima. Maximum rates are measured with primary output only and secondary output disabled. UART baud and I2C bus rate describe transport. Per-message delivered service rates also depend on receiver configuration, message size/mix, host polling and buffer capacity. The two transport profiles expose the same navigation solution. Simultaneous selection establishes interface availability and leaves the joint message/bandwidth budget open. Neither profile creates an independent navigation engine."
+          },
+          {
+            "id": "request-3",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART1 TXD pin 42 and RXD pin 43",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "Digital input low threshold, referenced to module GND.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 80,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Digital input high minimum is 0.8 times VCC.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Iol = 2 mA. This is a logic-level test condition.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Voh minimum is VCC minus 0.4 V at Ioh = 2 mA.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output voltage levels specified at 2 mA source/sink, separate from module supply current.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "framing": "8N1"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 38400,
+                "maximum": 38400,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Candidate selects the documented default 38400 bit/s, 8N1. Other supported rates require an explicit alternate configuration. Full selected-message throughput remains unresolved.",
+                "source_ids": [
+                  "UBX-F9P-IM"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "The module supply window applies to the bare module. Carrier-board input voltage requires its own source. V_BCKP pin 36 needs a separate backup-supply or tie-to-VCC design per manufacturer instructions. UART1 and I2C can coexist with D_SEL left open or high. D_SEL low selects SPI on pins 42-45 and removes UART1/I2C availability. This entry has no SPI profile. UART1 and I2C have the same documented UBX/NMEA/RTCM protocol availability. Navigation position, velocity and time fields are available through UBX-NAV-PVT after explicit message enablement. No UBX output messages are enabled by default. The selected rate case is GPS+GLONASS+Galileo+BeiDou RTK, with a published maximum of 7 Hz. The same Table 2 gives PVT 9 Hz and RAW 15 Hz for this constellation set. Other constellation settings have different maxima. Maximum rates are measured with primary output only and secondary output disabled. UART baud and I2C bus rate describe transport. Per-message delivered service rates also depend on receiver configuration, message size/mix, host polling and buffer capacity. The two transport profiles expose the same navigation solution. Simultaneous selection establishes interface availability and leaves the joint message/bandwidth budget open. Neither profile creates an independent navigation engine."
+          },
+          {
+            "id": "request-4",
+            "capability": "PI-I2C",
+            "endpoint": "controller I2C host connected to module SDA pin 44 and SCL pin 45",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "Digital input low threshold, referenced to module GND.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 80,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Digital input high minimum is 0.8 times VCC.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Iol = 2 mA. This is a logic-level test condition.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.4,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Voh minimum is VCC minus 0.4 V at Ioh = 2 mA.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output voltage levels specified at 2 mA source/sink, separate from module supply current.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "i2c",
+              "role": "peripheral",
+              "mode": "Fast-mode"
+            },
+            "metrics": [
+              {
+                "name": "bus_rate",
+                "minimum": 400,
+                "maximum": 400,
+                "unit": "kbit/s",
+                "mode": "configurable",
+                "conditions": "Candidate requires host configuration at 400 kbit/s Fast-mode, the published bus ceiling. Actual message throughput includes bus/polling overhead and remains unresolved. Standard-mode unsupported.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "conditions": "The module supply window applies to the bare module. Carrier-board input voltage requires its own source. V_BCKP pin 36 needs a separate backup-supply or tie-to-VCC design per manufacturer instructions. UART1 and I2C can coexist with D_SEL left open or high. D_SEL low selects SPI on pins 42-45 and removes UART1/I2C availability. This entry has no SPI profile. UART1 and I2C have the same documented UBX/NMEA/RTCM protocol availability. Navigation position, velocity and time fields are available through UBX-NAV-PVT after explicit message enablement. No UBX output messages are enabled by default. The selected rate case is GPS+GLONASS+Galileo+BeiDou RTK, with a published maximum of 7 Hz. The same Table 2 gives PVT 9 Hz and RAW 15 Hz for this constellation set. Other constellation settings have different maxima. Maximum rates are measured with primary output only and secondary output disabled. UART baud and I2C bus rate describe transport. Per-message delivered service rates also depend on receiver configuration, message size/mix, host polling and buffer capacity. The two transport profiles expose the same navigation solution. Simultaneous selection establishes interface availability and leaves the joint message/bandwidth budget open. Neither profile creates an independent navigation engine."
+          },
+          {
+            "id": "request-backup-power",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "backup supply V_BCKP pin 36",
+            "parameters": [
+              {
+                "name": "backup_supply_voltage",
+                "value": [
+                  1.65,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              },
+              {
+                "name": "backup_supply_current",
+                "value": 0.045,
+                "unit": "mA",
+                "kind": "characterized_typical",
+                "conditions": "At 25 degC, VCC=0 and V_BCKP=3V.",
+                "source_ids": [
+                  "UBX-F9P-DS"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UBX-F9P-DS"
+            ],
+            "conditions": "V_BCKP supply is required even when tied to the module main supply. Independent backup and shared-VCC designs require the manufacturer power sequence."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "uart1-rtk-all-constellations",
+            "label": "UART1 all-constellation RTK candidate",
+            "offer_ids": [
+              "navigation-uart1"
+            ],
+            "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration. UART1 and I2C can coexist. D_SEL must remain open or high. Candidate UART1 selects 38400 bit/s 8N1.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "i2c-rtk-all-constellations",
+            "label": "I2C all-constellation RTK candidate",
+            "offer_ids": [
+              "navigation-i2c"
+            ],
+            "conditions": "GPS+GLO+GAL+BDS RTK, primary output only, secondary output disabled. Published receiver ceiling 7 Hz. Enable selected UBX/NMEA messages and qualify delivered rate for the complete transport/message configuration. UART1 and I2C can coexist. D_SEL must remain open or high. Candidate I2C host selects 400 kbit/s Fast-mode.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-4",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UBX-F9P-DS",
+              "UBX-F9P-IM"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
+    },
+    {
+      "id": "EQ-UC-01",
+      "title": "Unicore UM982 dual-antenna GNSS module",
+      "category": "gnss-receiver",
+      "application": "autosteer-navigation-heading",
+      "manufacturer": "Unicore Communications",
+      "variant": "UM982, PN 2310415000002, bare 48-pin LGA, firmware revision pending",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "module VCC pins 23 and 24",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": [
+                3.0,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "VCC operating window includes power-supply ripple.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "supply_current",
+              "value": 180,
+              "unit": "mA",
+              "kind": "typical_operating",
+              "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "supply_current_maximum",
+              "value": 300,
+              "unit": "mA",
+              "kind": "operating_maximum",
+              "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "supply_ripple_maximum",
+              "value": 50,
+              "unit": "mV",
+              "kind": "maximum_peak_to_peak",
+              "conditions": "Total VCC must remain within 3.0-3.6 V including ripple.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "startup_unknown",
+              "conditions": "Internal capacitance causes power-on inrush. Magnitude and duration are unspecified.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": null,
+              "unit": "ms",
+              "kind": "startup_unknown",
+              "conditions": "Published power-ramp timing is distinct from inrush-current duration.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "module GND pins and central thermal/ground pads",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Assembly return includes module and any external antenna/peripheral loads.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART1 RXD1 pin 17 and TXD1 pin 18",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART2 RXD2 pin 19 and TXD2 pin 20",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART3 RXD3 pin 28 and TXD3 pin 27",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "backup supply V_BCKP pin 5",
+          "parameters": [
+            {
+              "name": "backup_supply_voltage",
+              "value": [
+                2.0,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            },
+            {
+              "name": "backup_supply_current",
+              "value": 0.06,
+              "unit": "mA",
+              "kind": "published_exclusive_upper_limit",
+              "conditions": "At 25 degC with main power removed, manufacturer specifies less than 60 uA. The bound is exclusive.",
+              "source_ids": [
+                "UC-UM982-M"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "UC-UM982-M",
+          "url": "https://www.unicorecomm.com/assets/upload/file/UM982_User Manual_CH_R1.12.pdf",
+          "sha256": "1459651c28aa8c5b3c759c57cf1e79e687e62085e6b63c787c881bf7ca934a85",
+          "locator": "UM982 Chinese User Manual R1.12, printed pp5-7 Table 1-1; pp10-12 Table 2-1; p14 Tables 2-3/2-4; p19 power sequence; p24 PN applicability"
+        }
+      ],
+      "unknowns": [
+        "Exact installed firmware and per-UART command/message/baud configuration",
+        "Guaranteed per-transport message update rate, latency and data age",
+        "Selected concurrent position, heading and raw-observation schedule",
+        "Power-on inrush current and duration",
+        "External antenna-bias voltage/current and complete carrier supply envelope",
+        "Controller LVTTL thresholds, protection and full assembly qualification"
+      ],
+      "notes": [
+        "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently.",
+        "UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function.",
+        "V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design.",
+        "Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling.",
+        "Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V.",
+        "External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table.",
+        "R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile.",
+        "For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "navigation-uart1",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART1",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          },
+          {
+            "id": "navigation-uart2",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART2",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          },
+          {
+            "id": "navigation-uart3",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART3",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "module VCC pins 23 and 24",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  3.0,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "VCC operating window includes power-supply ripple.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": 180,
+                "unit": "mA",
+                "kind": "typical_operating",
+                "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "supply_current_maximum",
+                "value": 300,
+                "unit": "mA",
+                "kind": "operating_maximum",
+                "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "supply_ripple_maximum",
+                "value": 50,
+                "unit": "mV",
+                "kind": "maximum_peak_to_peak",
+                "conditions": "Total VCC must remain within 3.0-3.6 V including ripple.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "startup_unknown",
+                "conditions": "Internal capacitance causes power-on inrush. Magnitude and duration are unspecified.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": null,
+                "unit": "ms",
+                "kind": "startup_unknown",
+                "conditions": "Published power-ramp timing is distinct from inrush-current duration.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile. For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "module GND pins and central thermal/ground pads",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Assembly return includes module and any external antenna/peripheral loads.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile. For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+          },
+          {
+            "id": "request-3",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART1 RXD1 pin 17 and TXD1 pin 18",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile. For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+          },
+          {
+            "id": "request-4",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART2 RXD2 pin 19 and TXD2 pin 20",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile. For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+          },
+          {
+            "id": "request-5",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART3 RXD3 pin 28 and TXD3 pin 27",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.12 explicitly marks I2C and CAN as reserved and currently unsupported. SPI works only with specific firmware. Pin names SCL/SDA and CAN aliases supply no supported service profile. For PN 2310415000002 the specified VCC 10%-90% rise time is 100 us to 1 ms. Power-off/restart interval exceeds 500 ms after VCC falls below 0.4 V. These timings supply no inrush-current duration."
+          },
+          {
+            "id": "request-backup-power",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "backup supply V_BCKP pin 5",
+            "parameters": [
+              {
+                "name": "backup_supply_voltage",
+                "value": [
+                  2.0,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              },
+              {
+                "name": "backup_supply_current",
+                "value": 0.06,
+                "unit": "mA",
+                "kind": "published_exclusive_upper_limit",
+                "conditions": "At 25 degC with main power removed, manufacturer specifies less than 60 uA. The bound is exclusive.",
+                "source_ids": [
+                  "UC-UM982-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "conditions": "V_BCKP supply is required even when tied to the module main supply. Independent backup and shared-VCC designs require the manufacturer power sequence."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "uart1-candidate",
+            "label": "UART1 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart1"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "uart2-candidate",
+            "label": "UART2 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart2"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-4",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "uart3-candidate",
+            "label": "UART3 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart3"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-5",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982-M"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
+    },
+    {
+      "id": "EQ-UC-02",
+      "title": "Unicore UM982C dual-antenna GNSS module",
+      "category": "gnss-receiver",
+      "application": "autosteer-navigation-heading",
+      "manufacturer": "Unicore Communications",
+      "variant": "UM982C, bare 48-pin LGA, hardware and firmware revision pending",
+      "status": "candidate",
+      "requirements": [
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "module VCC pins 23 and 24",
+          "parameters": [
+            {
+              "name": "supply_voltage",
+              "value": [
+                3.0,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "VCC operating window includes power-supply ripple.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "supply_current",
+              "value": 180,
+              "unit": "mA",
+              "kind": "typical_operating",
+              "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "supply_current_maximum",
+              "value": 300,
+              "unit": "mA",
+              "kind": "operating_maximum",
+              "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "supply_ripple_maximum",
+              "value": 50,
+              "unit": "mV",
+              "kind": "maximum_peak_to_peak",
+              "conditions": "Total VCC must remain within 3.0-3.6 V including ripple.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "startup_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "startup_unknown",
+              "conditions": "Internal capacitance causes power-on inrush. Magnitude and duration are unspecified.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "startup_duration",
+              "value": null,
+              "unit": "ms",
+              "kind": "startup_unknown",
+              "conditions": "Published power-ramp timing is distinct from inrush-current duration.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-RETURN",
+          "role": "module GND pins and central thermal/ground pads",
+          "parameters": [
+            {
+              "name": "return_current",
+              "value": null,
+              "unit": "mA",
+              "kind": "unknown",
+              "conditions": "Assembly return includes module and any external antenna/peripheral loads.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART1 RXD1 pin 17 and TXD1 pin 18",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART2 RXD2 pin 19 and TXD2 pin 20",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PI-UART",
+          "role": "controller UART connected to module UART3 RXD3 pin 28 and TXD3 pin 27",
+          "parameters": [
+            {
+              "name": "input_low_voltage_maximum",
+              "value": 0.6,
+              "unit": "V",
+              "kind": "input_threshold_maximum",
+              "conditions": "LVTTL module input referenced to module GND.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "input_high_threshold_ratio",
+              "value": 70,
+              "unit": "%",
+              "kind": "input_threshold_minimum_ratio",
+              "conditions": "Input high minimum equals 0.7 times VCC.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_low_voltage_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_maximum",
+              "conditions": "Output low at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "output_high_voltage_drop_maximum",
+              "value": 0.45,
+              "unit": "V",
+              "kind": "output_level_drop_maximum",
+              "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "logic_output_test_current",
+              "value": 2,
+              "unit": "mA",
+              "kind": "test_condition",
+              "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        },
+        {
+          "capability": "PS-SUPPLY-OUT",
+          "role": "backup supply V_BCKP pin 5",
+          "parameters": [
+            {
+              "name": "backup_supply_voltage",
+              "value": [
+                2.0,
+                3.6
+              ],
+              "unit": "V",
+              "kind": "operating_range",
+              "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            },
+            {
+              "name": "backup_supply_current",
+              "value": 0.06,
+              "unit": "mA",
+              "kind": "published_exclusive_upper_limit",
+              "conditions": "At 25 degC with main power removed, manufacturer specifies less than 60 uA. The bound is exclusive.",
+              "source_ids": [
+                "UC-UM982C-M"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "UC-UM982C-M",
+          "url": "https://www.unicorecomm.com/assets/upload/file/UM982C_User Manual_CH_R1.1.pdf",
+          "sha256": "f5fd51764c5a22d928e617d8ebb03531bcc52a176206ea4b1e7d372ca3059739",
+          "locator": "UM982C Chinese User Manual R1.1, printed pp3-8 product/interface qualifications and Table 1-1; pp9-11 Table 2-1; pp12-13 Tables 2-3/2-4; p18 power sequence"
+        }
+      ],
+      "unknowns": [
+        "Exact installed firmware and per-UART command/message/baud configuration",
+        "Guaranteed per-transport message update rate, latency and data age",
+        "Selected concurrent position, heading and raw-observation schedule",
+        "Power-on inrush current and duration",
+        "External antenna-bias voltage/current and complete carrier supply envelope",
+        "Controller LVTTL thresholds, protection and full assembly qualification"
+      ],
+      "notes": [
+        "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently.",
+        "UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function.",
+        "V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design.",
+        "Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling.",
+        "Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V.",
+        "External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table.",
+        "R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "navigation-uart1",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART1",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          },
+          {
+            "id": "navigation-uart2",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART2",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          },
+          {
+            "id": "navigation-uart3",
+            "capability": "SV-NAVIGATION",
+            "endpoint": "UART3",
+            "parameters": [
+              {
+                "name": "receiver_position_heading_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "receiver_raw_observation_update_rate",
+                "value": 20,
+                "unit": "Hz",
+                "kind": "published_receiver_rate",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "protocols": [
+                "NMEA-0183",
+                "Unicore"
+              ],
+              "data_fields": [
+                "position",
+                "heading",
+                "raw-observations"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed end-to-end per-message latency unspecified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "Guaranteed age of the navigation solution at controller consumption is unspecified for this firmware, message configuration and transport schedule.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "module VCC pins 23 and 24",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  3.0,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "VCC operating window includes power-supply ripple.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": 180,
+                "unit": "mA",
+                "kind": "typical_operating",
+                "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "supply_current_maximum",
+                "value": 300,
+                "unit": "mA",
+                "kind": "operating_maximum",
+                "conditions": "VCC = 3.3 V, manufacturer operating-conditions table. Separate power-on inrush is explicitly warned but unquantified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "supply_ripple_maximum",
+                "value": 50,
+                "unit": "mV",
+                "kind": "maximum_peak_to_peak",
+                "conditions": "Total VCC must remain within 3.0-3.6 V including ripple.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "startup_unknown",
+                "conditions": "Internal capacitance causes power-on inrush. Magnitude and duration are unspecified.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": null,
+                "unit": "ms",
+                "kind": "startup_unknown",
+                "conditions": "Published power-ramp timing is distinct from inrush-current duration.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "module GND pins and central thermal/ground pads",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Assembly return includes module and any external antenna/peripheral loads.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+          },
+          {
+            "id": "request-3",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART1 RXD1 pin 17 and TXD1 pin 18",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+          },
+          {
+            "id": "request-4",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART2 RXD2 pin 19 and TXD2 pin 20",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+          },
+          {
+            "id": "request-5",
+            "capability": "PI-UART",
+            "endpoint": "controller UART connected to module UART3 RXD3 pin 28 and TXD3 pin 27",
+            "parameters": [
+              {
+                "name": "input_low_voltage_maximum",
+                "value": 0.6,
+                "unit": "V",
+                "kind": "input_threshold_maximum",
+                "conditions": "LVTTL module input referenced to module GND.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "input_high_threshold_ratio",
+                "value": 70,
+                "unit": "%",
+                "kind": "input_threshold_minimum_ratio",
+                "conditions": "Input high minimum equals 0.7 times VCC.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_low_voltage_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_maximum",
+                "conditions": "Output low at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "output_high_voltage_drop_maximum",
+                "value": 0.45,
+                "unit": "V",
+                "kind": "output_level_drop_maximum",
+                "conditions": "Output high minimum equals VCC minus 0.45 V at Iout = 2 mA.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "logic_output_test_current",
+                "value": 2,
+                "unit": "mA",
+                "kind": "test_condition",
+                "conditions": "Output-voltage characterization at 2 mA, distinct from total operating current.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Reviewed hardware manual supplies no UART baud-rate range.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "Bare module electrical requirements. Evaluation-board VIN and antenna-bias rails have separate circuitry and must be researched independently. UART1 RXD1 pin 17/TXD1 pin 18, UART2 RXD2 pin 19/TXD2 pin 20 and UART3 RXD3 pin 28/TXD3 pin 27 are LVTTL. UART3 shares its pins with the conditional CAN function. V_BCKP pin 5 requires 2.0-3.6 V. Manufacturer instructs tying it to VCC when hot start is unused. GND and central thermal/ground pads need the specified ground-plane design. Published receiver update rates are 20 Hz positioning/heading and 20 Hz raw observations. The reviewed hardware manual supplies no per-UART message/baud configuration or guaranteed delivered rate and does not establish simultaneous maximum-rate message scheduling. Typical 600 mW power is specified for dual-antenna 10 Hz PVT plus 10 Hz RTK plus 10 Hz heading. Operating-current table independently gives 180 mA typical and 300 mA maximum at 3.3 V. External active-antenna bias needs a separate power rail per the manufacturer design instructions. Antenna current is absent from the module current table. R1.1 interface text is inconsistent. Product overview says I2C/SPI/CAN require specific hardware/firmware, while Table 1-1 footnote says reserved and currently unsupported. This record exposes UART profiles only pending exact manufacturer confirmation."
+          },
+          {
+            "id": "request-backup-power",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "backup supply V_BCKP pin 5",
+            "parameters": [
+              {
+                "name": "backup_supply_voltage",
+                "value": [
+                  2.0,
+                  3.6
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "Use the manufacturer backup-power sequence. Tie to VCC when no independent backup supply is used.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              },
+              {
+                "name": "backup_supply_current",
+                "value": 0.06,
+                "unit": "mA",
+                "kind": "published_exclusive_upper_limit",
+                "conditions": "At 25 degC with main power removed, manufacturer specifies less than 60 uA. The bound is exclusive.",
+                "source_ids": [
+                  "UC-UM982C-M"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "conditions": "V_BCKP supply is required even when tied to the module main supply. Independent backup and shared-VCC designs require the manufacturer power sequence."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "uart1-candidate",
+            "label": "UART1 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart1"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "uart2-candidate",
+            "label": "UART2 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart2"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-4",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982C-M"
+            ],
+            "evidence_status": "candidate"
+          },
+          {
+            "id": "uart3-candidate",
+            "label": "UART3 navigation/heading candidate",
+            "offer_ids": [
+              "navigation-uart3"
+            ],
+            "conditions": "Published receiver capability is 20 Hz positioning/heading and 20 Hz raw observations. Delivered per-UART message rate is unresolved until exact firmware, message configuration, baud and concurrent loading are reviewed. UARTs may coexist. Joint message/bandwidth scheduling remains unresolved.",
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-5",
+              "request-backup-power"
+            ],
+            "source_ids": [
+              "UC-UM982C-M"
             ],
             "evidence_status": "candidate"
           }
