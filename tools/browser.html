@@ -257,6 +257,7 @@
     </aside>
     <article id="detail"></article>
   </main>
+  <footer style="padding:16px 34px;color:#64797e;font-size:12px">Supported by FortneyMFG</footer>
   <script id="catalog" type="application/json">
     __CATALOG_DATA__
   </script>
@@ -271,12 +272,12 @@
     let selected =
       decodeURIComponent(location.hash.slice(1)) || data.records[0]?.id;
     document.title = board
-      ? "Board Capability Index"
-      : "Equipment Interface Index";
+      ? "AgOpenNexus Board Capability Index"
+      : "AgOpenNexus Equipment Interface Index";
     document.getElementById("heading").textContent = document.title;
     document.getElementById("intro").textContent = board
-      ? "AgOpenNexus · Source-reviewed pin allocations for autosteer, rate and section-control boards. Select a board to inspect each connection and its evidence."
-      : "AgOpenNexus · Candidate equipment interfaces and published electrical requirements. Select an exact variant to review power, command and feedback needs.";
+      ? "Source-reviewed pin allocations for autosteer, rate and section-control boards. Select a board to inspect each connection and its evidence."
+      : "Candidate equipment interfaces and published electrical requirements. Select an exact variant to review power, command and feedback needs.";
     const related = document.createElement("p");
     const relatedLink = document.createElement("a");
     relatedLink.textContent = board
@@ -284,7 +285,7 @@
       : "Board Capability Index";
     relatedLink.href = board
       ? "census.html"
-      : "https://github.com/FortneyManufacturingLLC/Board-Capability-Index/tree/codex/initial-indexes";
+      : "https://github.com/NexusCommons/Board-Capability-Index/tree/codex/initial-indexes";
     related.append(relatedLink);
     document.querySelector("header").append(related);
     function node(tag, text, cls) {

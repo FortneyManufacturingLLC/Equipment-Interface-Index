@@ -1,6 +1,6 @@
 # Shared capability contracts
 
-Capability Contracts owns capability ID meanings, metric dimensions, offered/requested claim schemas, operating-profile rules and the shared validation/matching runtime. Both reference indexes pin version 0.1.0 at `c07328e270835805fd9d3008d893b70f645b9b5e`. [Shared source](https://github.com/FortneyManufacturingLLC/Capability-Contracts/tree/c07328e270835805fd9d3008d893b70f645b9b5e)
+Capability Contracts owns capability ID meanings, metric dimensions, offered/requested claim schemas, operating-profile rules and the shared validation/matching runtime. Both reference indexes pin version 0.1.0 at `945ac6b294898c7440053e98b2691c8c35ccd146`. [Shared source](https://github.com/NexusCommons/Capability-Contracts/tree/945ac6b294898c7440053e98b2691c8c35ccd146)
 
 `reference/contracts.lock.json` records the source repository, exact commit, version and SHA-256 of every distributed file. Each index keeps its historical registry path as a locked compatibility snapshot. The vendored runtime and schemas live under `reference/contracts/`. Normal catalog validation verifies the bundle before executing its runtime and works offline.
 
@@ -9,8 +9,8 @@ Capability Contracts owns capability ID meanings, metric dimensions, offered/req
 Edit definitions and behavior in Capability Contracts, commit and review that source, then refresh both indexes with the same exact commit.
 
 ```powershell
-git clone --branch codex/initial-contracts https://github.com/FortneyManufacturingLLC/Capability-Contracts ../Capability-Contracts
-python tools/sync_contracts.py --source ../Capability-Contracts --commit c07328e270835805fd9d3008d893b70f645b9b5e
+git clone --branch codex/initial-contracts https://github.com/NexusCommons/Capability-Contracts ../Capability-Contracts
+python tools/sync_contracts.py --source ../Capability-Contracts --commit 945ac6b294898c7440053e98b2691c8c35ccd146
 ```
 
 The synchronization command reads committed Git blobs, so local uncommitted source edits cannot enter the pinned bundle. Commit the resulting snapshot, lock and regenerated site together. Existing registry IDs retain their meanings.

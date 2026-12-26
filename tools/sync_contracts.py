@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = 'https://github.com/FortneyManufacturingLLC/Capability-Contracts'
+REPOSITORY = 'https://github.com/NexusCommons/Capability-Contracts'
 
 
 def git(source, *arguments):

@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# Equipment Interface Index
+# AgOpenNexus Equipment Interface Index
 
 Source-backed electrical needs of equipment connected to agricultural controllers, including section valves, rate valves, flow sensors, electric autosteer motors and hydraulic coils.
 
@@ -10,7 +10,7 @@ Open [the offline browser](site/index.html) after cloning or downloading this re
 
 `data/equipment.json` owns equipment facts and connection requirements. `reference/capabilities.json` is a locked snapshot from Capability Contracts. `reference/contracts.lock.json` pins the registry, runtime, schemas and version by exact commit and hashes. [Contract integration and profile queries](docs/capability-contracts.md)
 
-The board catalog indexes per-contact roles, complete pin groups and assembly constraints. [Board catalog](https://github.com/FortneyManufacturingLLC/Board-Capability-Index/tree/codex/initial-indexes)
+The board catalog indexes per-contact roles, complete pin groups and assembly constraints. [Board catalog](https://github.com/NexusCommons/Board-Capability-Index/tree/codex/initial-indexes)
 
 ## Validate and regenerate
 
@@ -33,3 +33,7 @@ Initial records carry source-reviewed or candidate evidence states. Assembly qua
 ## License
 
 Documentation and data use CC-BY-SA-4.0. Tools use GPL-3.0-only. Third-party source designs and manufacturer literature retain their original rights and attribution. Original manufacturer PDFs and source-board images are linked through provenance records.
+
+---
+
+<sub>Supported by FortneyMFG</sub>

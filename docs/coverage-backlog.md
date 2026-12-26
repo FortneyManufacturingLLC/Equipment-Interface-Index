@@ -21,4 +21,4 @@ Controller input loading, protection, fault behavior, linkage ratio, usable trav
 - Record external relay and motor-driver module control-input requirements separately from field-load ratings and supply consumption.
 - Resolve startup and stall cases, overlapping-load budgets, command-loss behavior and power-loss behavior for selected UFC installation cases.
 
-The board catalog's census tracks further controllers, relay interfaces, switch boxes and support hardware for research. [Board source census data](https://github.com/FortneyManufacturingLLC/Board-Capability-Index/blob/codex/initial-indexes/data/discovery.json)
+The board catalog's census tracks further controllers, relay interfaces, switch boxes and support hardware for research. [Board source census data](https://github.com/NexusCommons/Board-Capability-Index/blob/codex/initial-indexes/data/discovery.json)
