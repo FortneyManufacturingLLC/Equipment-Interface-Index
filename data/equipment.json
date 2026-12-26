@@ -7401,7 +7401,7 @@
               "value": 200,
               "unit": "mA",
               "kind": "published_output_rating",
-              "conditions": "Output switching capacity. This is not required controller drive current or guaranteed total sensor-supply current.",
+              "conditions": "Output switching capacity. Controller input loading and total sensor-supply current remain separate requirements.",
               "source_ids": [
                 "IFM-DS"
               ]
@@ -7869,7 +7869,7 @@
                 "value": 200,
                 "unit": "mA",
                 "kind": "published_output_rating",
-                "conditions": "Output switching capacity. This is not required controller drive current or guaranteed total sensor-supply current.",
+                "conditions": "Output switching capacity. Controller input loading and total sensor-supply current remain separate requirements.",
                 "source_ids": [
                   "IFM-DS"
                 ]
@@ -7907,7 +7907,7 @@
                 "maximum": 38400,
                 "unit": "bit/s",
                 "mode": "configurable",
-                "conditions": "IO-Link COM2 physical transport. This is not a UART8N1 interface.",
+                "conditions": "IO-Link COM2 physical transport with the required IO-Link master framing and physical layer.",
                 "source_ids": [
                   "IFM-DS"
                 ]
