@@ -4,11 +4,13 @@
 
 Source-backed electrical needs of equipment connected to agricultural controllers, including section valves, rate valves, flow sensors, electric autosteer motors and hydraulic coils.
 
-The initial catalog contains 14 candidate equipment profiles. Each profile preserves exact known variant, separate power and command roles, voltage windows, operating conditions, current semantics and remaining electrical questions.
+The catalog contains 16 candidate equipment profiles. Each profile preserves exact known variant, separate power and command roles, voltage windows, operating conditions, current semantics and remaining electrical questions. Autosteer research includes a Phidgets motor, HydraForce coil voltage options and Honeywell RTY060LVEAX/RTY060HVEAX wheel-angle sensor candidates.
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. Search by model, application, capability ID or electrical claim.
 
 `data/equipment.json` owns equipment requirements. `reference/capabilities.json` is a locked snapshot from Board Capability Index. Its exact source commit and file hash live in `reference/board-index.json`.
+
+The board catalog indexes per-contact roles, complete pin groups and assembly constraints. [Board catalog](https://github.com/FortneyManufacturingLLC/Board-Capability-Index/tree/codex/initial-indexes)
 
 ## Validate and regenerate
 

@@ -1,28 +1,24 @@
-# Initial coverage and next research
+# Equipment coverage and next research
 
-The first seed reviews the main 23-position field connector of four designs, totaling 92 positions.
+The catalog contains 16 candidate profiles, including TeeJet section and regulating actuators, KZValve actuator options, HydraForce coil voltage options, a TeeJet flowmeter family, a Phidgets steering motor and two exact Honeywell rotary position sensors.
 
-| Design | Source baseline | Reviewed scope |
-| --- | --- | --- |
-| AIO v4.5 Standard | AgOpenGPS-Official/Boards `c8a3da731059fe27af254af68d6dc0db7dc03939` | J2 AMPSEAL |
-| AIO v4.5 Micro | Same commit | J2 AMPSEAL |
-| RC11-2 | AgOpenGPS-Official/Rate_Control `4c3933daf50ff783478453acdddedc1778007b5d` | J12 AMPSEAL |
-| RC15 | Same commit | J2 AMPSEAL, both published section modes |
+Each profile retains manufacturer variant, separate connection roles and published electrical semantics. Permanent load current, command current and return path require their own review. Unknown startup, stall, pulse timing and harness details remain open in the records.
 
-Connector mating-face versus wire-side captions remain unresolved. The UI therefore presents numerical pin order. Pin orientation must be confirmed before producing wiring harness instructions.
+## Autosteer sensor coverage
 
-RC15 publishes 14 single section outputs or seven paired outputs. Reviewed firmware at SK21/AOG_RC `40c741f2f1238a98d281eaf955860207ace72bd4`, `Relays.ino` case 5, handles eight logical section states. The records preserve both the published map and this implementation discrepancy. Its 3.6 A peak annotation lacks duration, temperature and channel/system allocation.
+Honeywell RTY060LVEAX and RTY060HVEAX are manufacturer-listed 60-degree sensor candidates. The low-voltage option accepts 4.5–5.5 V and specifies 20 mA maximum normal supply current. The high-voltage option accepts 10–30 V and specifies 32 mA maximum normal supply current. Output-ground-short supply maxima are 25 mA and 47 mA respectively.
 
-AIO Standard and Micro have byte-identical source pinout images, while their release-note lock-current claims differ. Both source drawings label pin 6 LOCK/RIGHT, while the reviewed schematics connect RIGHT. The extra LOCK interpretation remains open.
+The selected standard-output models publish 0.5–4.5 V signal ranges. The LV output is ratiometric to its nominal 5 V supply. The HV output is non-ratiometric. European connector pin numbering is GND1, Vcc2 and Output3. North American options use different supply/return pin numbering. Manufacturer URLs, document hashes and locators are in each record.
 
-## Expand the board census
+Controller input loading, protection, fault behavior, linkage ratio, usable travel and calibration remain installation-specific qualification work.
 
-Create a source-backed inventory of current and historical AgOpenGPS board releases, including other AIO revisions and connector formats, standalone autosteer designs, legacy controller boards and additional rate/section designs. Add exact revision records incrementally. The four seeds are the initial reviewed set.
+## Priorities
 
-## Complete each assembly
+- Add hydraulic steering valves as exact valve, coil and suppression assemblies.
+- Document engage valves, pressure/current kickout sensors, steering wheel drives and controller-ready interfaces.
+- Add more flowmeter output topologies, pressure transmitters and work switches with exact supply, signal and timing requirements.
+- Expand section and rate equipment across additional manufacturers with complete ordering codes and harness diagrams.
+- Record external relay and motor-driver module control-input requirements separately from field-load ratings and supply consumption.
+- Resolve startup and stall cases, overlapping-load budgets, command-loss behavior and power-loss behavior for selected UFC installation cases.
 
-Review auxiliary connectors, serial/IMU/GNSS interfaces, alternative connector populations and power paths. Record actual installed driver/transceiver options and matching firmware. Establish continuous and concurrent-load envelopes through assembly-level evidence.
-
-## Expand the equipment census
-
-Priorities include additional electric steering motors and wheel drives, wheel-angle sensors, hydraulic steering valves, engage valves, pressure/current kickout sensors, work switches, flowmeters, section valves, regulating valves and pump drivers. Exact ordering codes, connectors and harness diagrams must accompany electrical requirements. The first equipment seed includes a Phidgets motor and HydraForce coil options for autosteer research. Wheel-angle sensor manufacturer specifications remain a research gap.
+The board catalog's census tracks further controllers, relay interfaces, switch boxes and support hardware for research. [Board source census data](https://github.com/FortneyManufacturingLLC/Board-Capability-Index/blob/codex/initial-indexes/data/discovery.json)

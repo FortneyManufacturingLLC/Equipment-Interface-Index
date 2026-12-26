@@ -117,6 +117,26 @@
       "id": "SP-NOT-CONNECTED",
       "label": "Unconnected position",
       "category": "special"
+    },
+    {
+      "id": "IO-LOGIC",
+      "label": "Configurable logic-level I/O",
+      "category": "communications"
+    },
+    {
+      "id": "DO-PWM-LOGIC",
+      "label": "Logic-level PWM output",
+      "category": "output"
+    },
+    {
+      "id": "DO-DIRECTION-LOGIC",
+      "label": "Logic-level direction output",
+      "category": "output"
+    },
+    {
+      "id": "GP-MOTOR-CONTROL",
+      "label": "Direction/PWM motor driver control group",
+      "category": "group"
     }
   ]
 }

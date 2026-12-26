@@ -277,6 +277,16 @@
     document.getElementById("intro").textContent = board
       ? "AgOpenNexus · Source-reviewed pin allocations for autosteer, rate and section-control boards. Select a board to inspect each connection and its evidence."
       : "AgOpenNexus · Candidate equipment interfaces and published electrical requirements. Select an exact variant to review power, command and feedback needs.";
+    const related = document.createElement("p");
+    const relatedLink = document.createElement("a");
+    relatedLink.textContent = board
+      ? "Browse the board source census"
+      : "Board Capability Index";
+    relatedLink.href = board
+      ? "census.html"
+      : "https://github.com/FortneyManufacturingLLC/Board-Capability-Index/tree/codex/initial-indexes";
+    related.append(relatedLink);
+    document.querySelector("header").append(related);
     function node(tag, text, cls) {
       const n = document.createElement(tag);
       if (text !== undefined) n.textContent = text;
@@ -291,8 +301,13 @@
     function application(record) {
       return board ? record.category : record.application;
     }
+    function boardConnectors(record) {
+      return [record.connector, ...(record.auxiliary_connectors || [])];
+    }
     function searchText(record) {
-      const bindings = board ? record.connector.pins : record.requirements;
+      const bindings = board
+        ? boardConnectors(record).flatMap((connector) => connector.pins)
+        : record.requirements;
       const parameters = bindings.flatMap((binding) => binding.parameters);
       return (
         JSON.stringify(record) +
@@ -342,7 +357,11 @@
         node(
           "p",
           board
-            ? `${record.version} · ${record.connector.id} · ${record.connector.positions} positions · ${record.evidence_status}`
+            ? `${record.version} · ${boardConnectors(record)
+                .map((c) => c.id)
+                .join(
+                  ", ",
+                )} · ${boardConnectors(record).reduce((sum, c) => sum + c.positions, 0)} indexed positions · ${record.evidence_status}`
             : `${record.manufacturer} · ${record.variant} · ${record.status}`,
           "meta",
         ),
@@ -357,13 +376,20 @@
         ),
       );
       if (board) {
-        detail.append(
-          node(
-            "p",
-            `Viewing orientation · ${record.connector.orientation.evidence}`,
-            "meta",
-          ),
-        );
+        const orientations = new Map();
+        for (const connector of boardConnectors(record)) {
+          const labels = orientations.get(connector.orientation.evidence) || [];
+          labels.push(`${connector.id} · ${connector.type}`);
+          orientations.set(connector.orientation.evidence, labels);
+        }
+        for (const [evidence, labels] of orientations)
+          detail.append(
+            node(
+              "p",
+              `${labels.join(" / ")} · Viewing orientation · ${evidence}`,
+              "meta",
+            ),
+          );
         const bar = node("div", undefined, "bar");
         bar.append(
           link("Open capability-box pinout", `pinouts/${record.id}.svg`),
@@ -390,7 +416,7 @@
           p.append(
             node(
               "strong",
-              `${group.id} · ${group.capability} · pins ${group.pins.join(", ")}`,
+              `${group.id} · ${group.capability} · ${group.connector || record.connector.id} pins ${group.pins.join(", ")}`,
             ),
             node("span", ` — ${group.conditions}`),
           );
@@ -424,9 +450,12 @@
         thead.append(head);
         table.append(thead);
         const body = node("tbody");
-        for (const pin of record.connector.pins) {
+        const contacts = boardConnectors(record).flatMap((connector) =>
+          connector.pins.map((pin) => ({ connector, pin })),
+        );
+        for (const { connector, pin } of contacts) {
           const row = node("tr");
-          row.append(node("td", String(pin.pin)));
+          row.append(node("td", `${connector.id}.${pin.pin}`));
           const role = node("td");
           role.append(node("strong", pin.label));
           for (const id of pin.capabilities)

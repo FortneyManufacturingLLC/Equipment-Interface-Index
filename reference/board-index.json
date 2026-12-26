@@ -1,5 +1,6 @@
 {
   "repository": "FortneyManufacturingLLC/Board-Capability-Index",
-  "commit": "df776466e8b62cfec840e8931870b6af3ba2fe64",
-  "capabilities_sha256": "f6d15d5120da950745d30ba791dfe37928b10202823beda879a2574d1188b157"
+  "commit": "cd1cdb84a3a0789777d588154db43482f97bd9cb",
+  "capabilities_sha256": "8b472511c362f6c7cf76a8656bb2d8eb9b3caa29b33e4afa4ed691d906b5e431",
+  "source_url": "https://github.com/FortneyManufacturingLLC/Board-Capability-Index/blob/cd1cdb84a3a0789777d588154db43482f97bd9cb/data/capabilities.json"
 }
