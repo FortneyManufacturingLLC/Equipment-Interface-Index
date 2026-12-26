@@ -1,6 +1,6 @@
 # Catalog contracts
 
-The registry in `data/capabilities.json` owns shared capability IDs. Definitions describe electrical roles. Voltage, current, protection, timing and assembly limits belong to each board binding or equipment requirement. A future GPIO-L/M/H profile can reference these roles and declare model-specific ratings.
+Capability Contracts owns shared capability IDs. Each index keeps a locked registry snapshot at its existing path. Definitions describe electrical roles. Voltage, current, protection, timing and assembly limits belong to each board binding or equipment requirement. A future GPIO-L/M/H profile can reference these roles and declare model-specific ratings.
 
 ## Board records
 
@@ -14,7 +14,7 @@ Record IDs remain stable for an exact hardware design. A materially different ha
 
 The Equipment Interface Index owns manufacturer/model/ordering-variant records. Each connection role names the capability required from a controller. Permanent supply, switched load power, command lead, return and feedback have separate requirements where the source supports that distinction.
 
-The equipment repository vendors a capability-registry snapshot with an exact board-repository commit and SHA-256. Update that snapshot deliberately when adding shared roles. The board repository owns edits to definitions.
+Both indexes vendor the same Capability Contracts registry, runtime and schemas. `reference/contracts.lock.json` identifies the exact source commit, version and file hashes. Shared definitions and rules are edited in Capability Contracts. [Offer/request and operating-profile integration](capability-contracts.md)
 
 ## Electrical claims
 
@@ -40,4 +40,4 @@ The initial pinout renderer uses `documented` statuses directly. It never invoke
 6. Record each case as supported by evidence, requiring an adapter, unresolved, or outside the selected board envelope. Preserve every unresolved field.
 7. Use those cases to choose UFC pin coverage and numeric board requirements. Reference the selected catalog commit and equipment IDs from the UFC SRS and verification records.
 
-The current tools validate data integrity and render the reviewed facts. Coverage decisions remain explicit engineering records until an evidence-backed comparison contract is implemented.
+The tools validate data integrity and offer/request contracts, render profile-aware views and expose shared profile-selection/matching queries. Coverage decisions retain their explicit engineering evidence and unresolved electrical conditions.

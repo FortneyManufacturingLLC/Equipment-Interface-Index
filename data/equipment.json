@@ -127,7 +127,156 @@
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
         "Candidate electrical requirements require board-specific qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "permanent actuator power",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "current_measurement_voltage",
+                "value": 13.8,
+                "unit": "V",
+                "kind": "test_condition",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 1.1,
+                "unit": "A",
+                "kind": "nominal_operating",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup duration and load conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": null,
+                "unit": "A",
+                "kind": "stall_unknown",
+                "conditions": "Stalled motor conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          },
+          {
+            "id": "request-3",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "positive command lead",
+            "parameters": [
+              {
+                "name": "command_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Positive command shown in12 V wiring diagrams. Exact operating threshold requires ordering-code review.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "command_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Actuator load current belongs to permanent supply. Command-lead current unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "344B-family BEC motor 50515-22P. Complete ordering code and harness pinout Startup current and duration Stall current Temperature and duty envelope Command-loss and power-loss state",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-02",
@@ -213,7 +362,96 @@
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
         "Candidate electrical requirements require board-specific qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "two-wire reversible actuator drive",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "current_measurement_voltage",
+                "value": 13.8,
+                "unit": "V",
+                "kind": "test_condition",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 1.1,
+                "unit": "A",
+                "kind": "nominal_operating",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup duration and load conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": null,
+                "unit": "A",
+                "kind": "stall_unknown",
+                "conditions": "Stalled motor conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1"
+            ],
+            "conditions": "344B-family BE motor 50533-22. Complete ordering code and harness pinout Startup current and duration Stall current Temperature and duty envelope Command-loss and power-loss state",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-03",
@@ -299,7 +537,96 @@
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
         "Candidate electrical requirements require board-specific qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "two-wire reversible actuator drive",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "current_measurement_voltage",
+                "value": 13.8,
+                "unit": "V",
+                "kind": "test_condition",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 1.75,
+                "unit": "A",
+                "kind": "nominal_operating",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup duration and load conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": null,
+                "unit": "A",
+                "kind": "stall_unknown",
+                "conditions": "Stalled motor conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1"
+            ],
+            "conditions": "346B-family BE motor 50533-25. Complete ordering code and harness pinout Startup current and duration Stall current Temperature and duty envelope Command-loss and power-loss state",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-04",
@@ -385,7 +712,96 @@
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
         "Candidate electrical requirements require board-specific qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "two-wire reversible actuator drive",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "current_measurement_voltage",
+                "value": 13.8,
+                "unit": "V",
+                "kind": "test_condition",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 0.15,
+                "unit": "A",
+                "kind": "nominal_operating",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup duration and load conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": null,
+                "unit": "A",
+                "kind": "stall_unknown",
+                "conditions": "Stalled motor conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1"
+            ],
+            "conditions": "AA344B R/RL motor 50516-03, 3 RPM. Complete ordering code and harness pinout Startup current and duration Stall current Temperature and duty envelope Command-loss and power-loss state",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-05",
@@ -471,7 +887,96 @@
       "notes": [
         "Nominal operating load current remains separate from startup, stall and command-lead current.",
         "Candidate electrical requirements require board-specific qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "two-wire reversible actuator drive",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_system",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "current_measurement_voltage",
+                "value": 13.8,
+                "unit": "V",
+                "kind": "test_condition",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 0.5,
+                "unit": "A",
+                "kind": "nominal_operating",
+                "conditions": "Nominal table values at13.8 VDC, dependent on usage and chemicals. Wiring diagrams describe nominal12 V systems.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup duration and load conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": null,
+                "unit": "A",
+                "kind": "stall_unknown",
+                "conditions": "Stalled motor conditions unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "Nominal operating load current remains separate from startup, stall and command-lead current. Candidate electrical requirements require board-specific qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1"
+            ],
+            "conditions": "AA346B R/RL motor 50516-06, 6 RPM. Complete ordering code and harness pinout Startup current and duration Stall current Temperature and duty envelope Command-loss and power-loss state",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-06",
@@ -552,7 +1057,101 @@
       "notes": [
         "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.",
         "Inductive load suppression and release timing require qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "switched coil supply",
+            "parameters": [
+              {
+                "name": "coil_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected12 VDC solenoid option.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "coil_current",
+                "value": 2.5,
+                "unit": "A",
+                "kind": "published_draw",
+                "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "initial_current",
+                "value": null,
+                "unit": "A",
+                "kind": "initial_unknown",
+                "conditions": "Initial energization current unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly. Inductive load suppression and release timing require qualification."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly. Inductive load suppression and release timing require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2"
+            ],
+            "conditions": "AA144 A-1, 12 VDC. Exact valve and suppression ordering option Initial current and release transient Energized duty and temperature limits Connector pinout",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-07",
@@ -633,7 +1232,101 @@
       "notes": [
         "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly.",
         "Inductive load suppression and release timing require qualification."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "switched coil supply",
+            "parameters": [
+              {
+                "name": "coil_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected12 VDC solenoid option.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "coil_current",
+                "value": 2.9,
+                "unit": "A",
+                "kind": "published_draw",
+                "conditions": "Manufacturer published current draw. Startup duration and thermal conditions require further evidence.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              },
+              {
+                "name": "initial_current",
+                "value": null,
+                "unit": "A",
+                "kind": "initial_unknown",
+                "conditions": "Initial energization current unspecified.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly. Inductive load suppression and release timing require qualification."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "TJ-V"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "conditions": "The seed assigns a high-side-switched coil feed and common return. Coil switching topology is a catalog implementation choice pending final assembly. Inductive load suppression and release timing require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2"
+            ],
+            "conditions": "AA145H-1, 12 VDC. Exact valve and suppression ordering option Initial current and release transient Energized duty and temperature limits Connector pinout",
+            "source_ids": [
+              "TJ-V"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-KZ-01",
@@ -812,7 +1505,206 @@
         "Positive-signal command is conditional on final selected control option.",
         "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
         "Alternative24 V motor data require a separate record."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "permanent actuator supply",
+            "parameters": [
+              {
+                "name": "supply_voltage_min",
+                "value": 9,
+                "unit": "V",
+                "kind": "operating_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage_max",
+                "value": 18,
+                "unit": "V",
+                "kind": "operating_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "load_current",
+                "value": 0.4,
+                "unit": "A",
+                "kind": "operating",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "idle_current",
+                "value": 0.04,
+                "unit": "A",
+                "kind": "idle",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_min",
+                "value": 1.8,
+                "unit": "A",
+                "kind": "startup_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_max",
+                "value": 2.3,
+                "unit": "A",
+                "kind": "startup_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": 35,
+                "unit": "ms",
+                "kind": "startup_duration",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": 1.8,
+                "unit": "A",
+                "kind": "stall",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-3",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "conditional positive-signal command",
+            "parameters": [
+              {
+                "name": "command_current_min",
+                "value": 5,
+                "unit": "mA",
+                "kind": "minimum_input_drive",
+                "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_current_max",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Maximum input draw unspecified in retained evidence.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_voltage_threshold",
+                "value": null,
+                "unit": "V",
+                "kind": "unknown",
+                "conditions": "Complete control-option wiring and threshold remain unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "EH8, 110 RPM, 12 V motor option. Complete motor/control/connector ordering code Maximum command current and voltage threshold Command count and position/regulating control option Selected harness pinout Power-loss and command-loss behavior",
+            "source_ids": [
+              "KZ"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-KZ-02",
@@ -1001,7 +1893,216 @@
         "Positive-signal command is conditional on final selected control option.",
         "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
         "Alternative24 V motor data require a separate record."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "permanent actuator supply",
+            "parameters": [
+              {
+                "name": "supply_voltage_min",
+                "value": 9,
+                "unit": "V",
+                "kind": "operating_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage_max",
+                "value": 18,
+                "unit": "V",
+                "kind": "operating_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "load_current_min",
+                "value": 0.8,
+                "unit": "A",
+                "kind": "operating_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "load_current_max",
+                "value": 2.5,
+                "unit": "A",
+                "kind": "operating_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "idle_current",
+                "value": 0.04,
+                "unit": "A",
+                "kind": "idle",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_min",
+                "value": 4.4,
+                "unit": "A",
+                "kind": "startup_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_max",
+                "value": 11.5,
+                "unit": "A",
+                "kind": "startup_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": 35,
+                "unit": "ms",
+                "kind": "startup_duration",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": 7.5,
+                "unit": "A",
+                "kind": "stall",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-3",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "conditional positive-signal command",
+            "parameters": [
+              {
+                "name": "command_current_min",
+                "value": 10,
+                "unit": "mA",
+                "kind": "minimum_input_drive",
+                "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_current_max",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Maximum input draw unspecified in retained evidence.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_voltage_threshold",
+                "value": null,
+                "unit": "V",
+                "kind": "unknown",
+                "conditions": "Complete control-option wiring and threshold remain unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "EH2, 5 RPM, 12 V motor option. Complete motor/control/connector ordering code Maximum command current and voltage threshold Command count and position/regulating control option Selected harness pinout Power-loss and command-loss behavior",
+            "source_ids": [
+              "KZ"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-KZ-03",
@@ -1190,7 +2291,216 @@
         "Positive-signal command is conditional on final selected control option.",
         "Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load.",
         "Alternative24 V motor data require a separate record."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "permanent actuator supply",
+            "parameters": [
+              {
+                "name": "supply_voltage_min",
+                "value": 9,
+                "unit": "V",
+                "kind": "operating_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage_max",
+                "value": 18,
+                "unit": "V",
+                "kind": "operating_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "load_current_min",
+                "value": 1.0,
+                "unit": "A",
+                "kind": "operating_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "load_current_max",
+                "value": 3.0,
+                "unit": "A",
+                "kind": "operating_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "idle_current",
+                "value": 0.04,
+                "unit": "A",
+                "kind": "idle",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_min",
+                "value": 6.6,
+                "unit": "A",
+                "kind": "startup_minimum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_current_max",
+                "value": 7.2,
+                "unit": "A",
+                "kind": "startup_maximum",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option. Published35 ms startup duration.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": 35,
+                "unit": "ms",
+                "kind": "startup_duration",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "stall_current",
+                "value": 10,
+                "unit": "A",
+                "kind": "stall",
+                "conditions": "Selected12 V motor option, 50% duty cycle, 70 degF. Values belong to this motor/speed option.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          },
+          {
+            "id": "request-3",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "conditional positive-signal command",
+            "parameters": [
+              {
+                "name": "command_current_min",
+                "value": 10,
+                "unit": "mA",
+                "kind": "minimum_input_drive",
+                "conditions": "Published minimum signal input. Positive-signal control option selected conditionally, exact ordering code unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_current_max",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Maximum input draw unspecified in retained evidence.",
+                "source_ids": [
+                  "KZ"
+                ]
+              },
+              {
+                "name": "command_voltage_threshold",
+                "value": null,
+                "unit": "V",
+                "kind": "unknown",
+                "conditions": "Complete control-option wiring and threshold remain unresolved.",
+                "source_ids": [
+                  "KZ"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "KZ"
+            ],
+            "conditions": "Positive-signal command is conditional on final selected control option. Minimum signal input current describes command drive capability. Operating, idle, startup and stall currents describe actuator supply load. Alternative24 V motor data require a separate record."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "EH5, 5 RPM, 12 V motor option. Complete motor/control/connector ordering code Maximum command current and voltage threshold Command count and position/regulating control option Selected harness pinout Power-loss and command-loss behavior",
+            "source_ids": [
+              "KZ"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-HF-01",
@@ -1283,7 +2593,111 @@
         "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.",
         "Initial coil current retains the manufacturer field meaning.",
         "Optional suppression-diode pulse ratings belong to a separate component protection field."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "candidate switched coil feed",
+            "parameters": [
+              {
+                "name": "coil_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected coil voltage option.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "coil_current",
+                "value": 1.69,
+                "unit": "A",
+                "kind": "initial",
+                "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "operating_current",
+                "value": null,
+                "unit": "A",
+                "kind": "operating_unknown",
+                "conditions": "Operating or steady-state current was not established by initial-current field.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": null,
+                "unit": "ms",
+                "kind": "duration_unknown",
+                "conditions": "Duration for stated initial current unspecified.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "conditions": "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly. Initial coil current retains the manufacturer field meaning. Optional suppression-diode pulse ratings belong to a separate component protection field."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "conditions": "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly. Initial coil current retains the manufacturer field meaning. Optional suppression-diode pulse ratings belong to a separate component protection field."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2"
+            ],
+            "conditions": "Size 10 E-coil, 12 V option. Complete coil, valve, termination and suppression ordering code Required proportional control current range PWM frequency, dither and current feedback Duty and temperature conditions Inductive energy and release timing",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-HF-02",
@@ -1376,7 +2790,111 @@
         "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly.",
         "Initial coil current retains the manufacturer field meaning.",
         "Optional suppression-diode pulse ratings belong to a separate component protection field."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "candidate switched coil feed",
+            "parameters": [
+              {
+                "name": "coil_voltage",
+                "value": 24,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Selected coil voltage option.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "coil_current",
+                "value": 0.84,
+                "unit": "A",
+                "kind": "initial",
+                "conditions": "Table explicitly labels initial current. Duration, temperature and PWM condition require qualification.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "operating_current",
+                "value": null,
+                "unit": "A",
+                "kind": "operating_unknown",
+                "conditions": "Operating or steady-state current was not established by initial-current field.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              },
+              {
+                "name": "startup_duration",
+                "value": null,
+                "unit": "ms",
+                "kind": "duration_unknown",
+                "conditions": "Duration for stated initial current unspecified.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "conditions": "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly. Initial coil current retains the manufacturer field meaning. Optional suppression-diode pulse ratings belong to a separate component protection field."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "HF-E10"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "conditions": "Seed uses high-side switching as a provisional topology. Proportional current-control requirements need the selected complete assembly. Initial coil current retains the manufacturer field meaning. Optional suppression-diode pulse ratings belong to a separate component protection field."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1",
+              "request-2"
+            ],
+            "conditions": "Size 10 E-coil, 24 V option. Complete coil, valve, termination and suppression ordering code Required proportional control current range PWM frequency, dither and current feedback Duty and temperature conditions Inductive energy and release timing",
+            "source_ids": [
+              "HF-E10"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-TJ-08",
@@ -1494,7 +3012,172 @@
       ],
       "notes": [
         "Select a protected timing-input capability after the exact output stage is documented."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-flow-measurement",
+            "capability": "SV-FLOW-RATE",
+            "endpoint": "flow-sensor-output",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Output rate and pulse timing remain unspecified in the reviewed source.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-E"
+            ],
+            "conditions": "Flow-measurement candidate. Output topology, pulse scaling, timing and complete ordering variant remain unresolved."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "sensor excitation",
+            "parameters": [
+              {
+                "name": "supply_voltage_min",
+                "value": 4.5,
+                "unit": "V",
+                "kind": "operating_minimum",
+                "conditions": "Published sensor supply range.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              },
+              {
+                "name": "supply_voltage_max",
+                "value": 16,
+                "unit": "V",
+                "kind": "operating_maximum",
+                "conditions": "Published sensor supply range.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Sensor supply current unspecified.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-E"
+            ],
+            "conditions": "Select a protected timing-input capability after the exact output stage is documented."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "equipment return",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Return path must be qualified for connected load and simultaneous operating conditions.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-E"
+            ],
+            "conditions": "Select a protected timing-input capability after the exact output stage is documented."
+          },
+          {
+            "id": "request-3",
+            "capability": "DI-PULSE",
+            "endpoint": "flow pulse receiver",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "unknown",
+                "conditions": "Output stage and high/low thresholds unspecified in retained source.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              },
+              {
+                "name": "pulse_frequency_max",
+                "value": null,
+                "unit": "Hz",
+                "kind": "unknown",
+                "conditions": "Electrical pulse limit unspecified.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              },
+              {
+                "name": "pulse_width_min",
+                "value": null,
+                "unit": "us",
+                "kind": "unknown",
+                "conditions": "Minimum pulse width unspecified.",
+                "source_ids": [
+                  "TJ-E"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "TJ-E"
+            ],
+            "conditions": "Select a protected timing-input capability after the exact output stage is documented."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [
+              "offer-flow-measurement"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "801 A/801/802 family, exact variant pending. Exact sensor and harness variant Output sourcing/sinking stage Pull-up requirements High/low voltage and current thresholds Pulse frequency and width limits Supply current",
+            "source_ids": [
+              "TJ-E"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-PH-01",
@@ -1582,7 +3265,96 @@
         "Autosteer is the intended catalog application selected for this seed. The manufacturer page supplies motor electrical data.",
         "Manufacturer explains that reversing motor wiring reverses rotation and a motor controller provides direction/velocity control.",
         "Page title states5.1kg-cm. Product Specifications table states rated torque4.4kg-cm. Mechanical selection requires resolving this discrepancy."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "reversible steering motor drive",
+            "parameters": [
+              {
+                "name": "motor_voltage",
+                "value": 24,
+                "unit": "V",
+                "kind": "rated",
+                "conditions": "Manufacturer rated voltage.",
+                "source_ids": [
+                  "PH-3269-3"
+                ]
+              },
+              {
+                "name": "motor_current",
+                "value": 2.2,
+                "unit": "A",
+                "kind": "rated",
+                "conditions": "Manufacturer Rated Current field. Load and thermal conditions require qualification.",
+                "source_ids": [
+                  "PH-3269-3"
+                ]
+              },
+              {
+                "name": "motor_current",
+                "value": 10.8,
+                "unit": "A",
+                "kind": "stall",
+                "conditions": "Manufacturer Stall Current field. Permitted stall duration unspecified.",
+                "source_ids": [
+                  "PH-3269-3"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "A",
+                "kind": "startup_unknown",
+                "conditions": "Startup current profile unspecified.",
+                "source_ids": [
+                  "PH-3269-3"
+                ]
+              },
+              {
+                "name": "stall_duration",
+                "value": null,
+                "unit": "ms",
+                "kind": "duration_unknown",
+                "conditions": "Permitted stall duration unspecified.",
+                "source_ids": [
+                  "PH-3269-3"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "PH-3269-3"
+            ],
+            "conditions": "Autosteer is the intended catalog application selected for this seed. The manufacturer page supplies motor electrical data. Manufacturer explains that reversing motor wiring reverses rotation and a motor controller provides direction/velocity control. Page title states5.1kg-cm. Product Specifications table states rated torque4.4kg-cm. Mechanical selection requires resolving this discrepancy."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [],
+            "request_ids": [
+              "request-1"
+            ],
+            "conditions": "3269_3, 24 V, 588 RPM, 4.25:1. Steering installation mechanical load and duty Startup current and duration Permitted stall duration and protection response Temperature envelope Harness connector and wire/current qualification Board-specific steering control and disengagement behavior",
+            "source_ids": [
+              "PH-3269-3"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-HW-01",
@@ -1733,7 +3505,240 @@
         "The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output.",
         "Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements.",
         "The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-rotary-position",
+            "capability": "SV-ROTARY-POSITION",
+            "endpoint": "sensor-output-pin-3",
+            "parameters": [
+              {
+                "name": "sensor_output_voltage",
+                "value": [
+                  0.5,
+                  4.5
+                ],
+                "unit": "V",
+                "kind": "signal_range",
+                "conditions": "Standard increasing output is ratiometric at a nominal 5 Vdc supply. Endpoint orientation follows the manufacturer left/right reference, with 0.5 Vdc left and 4.5 Vdc right.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "output_signal_delay",
+                "value": 4,
+                "unit": "ms",
+                "kind": "typical",
+                "conditions": "Table 1 typical output signal delay.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "sensor_output_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Source specifies a typical 10 kOhm output load resistance pulled down to GND. Maximum source/sink output current is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "analog-voltage",
+              "data_fields": [
+                "relative-rotary-position"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Guaranteed sample/update rate is absent from the reviewed source.",
+                "source_ids": []
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "The published delay is typical and supplies no guaranteed maximum.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-P",
+              "HW-RTY-D",
+              "HW-RTY-I"
+            ],
+            "conditions": "Analog rotary-position output. Wheel-angle use requires the selected linkage, usable travel, orientation and calibration. Published typical delay does not establish a guaranteed update or latency bound."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "sensor supply, European connector pin 2 (Vcc)",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  4.5,
+                  5.5
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "LV electrical option in Table 1. Exact model is listed in the manufacturer Part Numbers table.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": 20,
+                "unit": "mA",
+                "kind": "normal_maximum",
+                "conditions": "Table 1 normal supply current maximum for the LV option.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "supply_current_during_output_ground_short",
+                "value": 25,
+                "unit": "mA",
+                "kind": "fault_maximum",
+                "conditions": "Table 1 supply current maximum during output-to-ground short for the LV option. This is a fault condition.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "startup_unknown",
+                "conditions": "Power-on inrush current and duration are unspecified in the reviewed sources.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "shared sensor supply return and output reference, European connector pin 1 (GND)",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "The reviewed sources specify supply current and connector GND. A separate return-conductor current limit is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          },
+          {
+            "id": "request-3",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "board analog input receiving sensor output, European connector pin 3 (Output)",
+            "parameters": [
+              {
+                "name": "sensor_output_voltage",
+                "value": [
+                  0.5,
+                  4.5
+                ],
+                "unit": "V",
+                "kind": "signal_range",
+                "conditions": "Standard increasing output is ratiometric at a nominal 5 Vdc supply. Endpoint orientation follows the manufacturer left/right reference, with 0.5 Vdc left and 4.5 Vdc right.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "output_signal_delay",
+                "value": 4,
+                "unit": "ms",
+                "kind": "typical",
+                "conditions": "Table 1 typical output signal delay.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "sensor_output_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Source specifies a typical 10 kOhm output load resistance pulled down to GND. Maximum source/sink output current is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [
+              "offer-rotary-position"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "RTY060LVEAX, 60 degree range, European pinout, standard output, shaft without lever. Controller-specific compatibility and bench qualification Harness connector viewing face and mating-harness cavity numbering verification Power-on inrush current and duration Maximum source/sink output current and permitted input loading Controller input protection and behavior during sensor-output faults Mechanical steering linkage ratio, usable travel, mounting orientation and calibration",
+            "source_ids": [
+              "HW-RTY-P",
+              "HW-RTY-D",
+              "HW-RTY-I"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "EQ-HW-02",
@@ -1884,7 +3889,241 @@
         "The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output.",
         "Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements.",
         "The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-rotary-position",
+            "capability": "SV-ROTARY-POSITION",
+            "endpoint": "sensor-output-pin-3",
+            "parameters": [
+              {
+                "name": "sensor_output_voltage",
+                "value": [
+                  0.5,
+                  4.5
+                ],
+                "unit": "V",
+                "kind": "signal_range",
+                "conditions": "Standard increasing output is non-ratiometric. Endpoint orientation follows the manufacturer left/right reference, with 0.5 Vdc left and 4.5 Vdc right.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "output_signal_delay",
+                "value": 4,
+                "unit": "ms",
+                "kind": "typical",
+                "conditions": "Table 1 typical output signal delay.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "sensor_output_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Source specifies a typical 10 kOhm output load resistance pulled down to GND. Maximum source/sink output current is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {
+              "transport": "analog-voltage",
+              "data_fields": [
+                "relative-rotary-position"
+              ]
+            },
+            "metrics": [
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Guaranteed sample/update rate is absent from the reviewed source.",
+                "source_ids": []
+              },
+              {
+                "name": "latency",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "The published delay is typical and supplies no guaranteed maximum.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-P",
+              "HW-RTY-D",
+              "HW-RTY-I"
+            ],
+            "conditions": "Analog rotary-position output. Wheel-angle use requires the selected linkage, usable travel, orientation and calibration. Published typical delay does not establish a guaranteed update or latency bound."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "sensor supply, European connector pin 2 (Vcc)",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  10,
+                  30
+                ],
+                "unit": "V",
+                "kind": "operating_range",
+                "conditions": "HV electrical option in Table 1. Exact model is listed in the manufacturer Part Numbers table.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "supply_current",
+                "value": 32,
+                "unit": "mA",
+                "kind": "normal_maximum",
+                "conditions": "Table 1 normal supply current maximum for the HV option.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "supply_current_during_output_ground_short",
+                "value": 47,
+                "unit": "mA",
+                "kind": "fault_maximum",
+                "conditions": "Table 1 supply current maximum during output-to-ground short for the HV option. This is a fault condition.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "startup_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "startup_unknown",
+                "conditions": "Power-on inrush current and duration are unspecified in the reviewed sources.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          },
+          {
+            "id": "request-2",
+            "capability": "PS-RETURN",
+            "endpoint": "shared sensor supply return and output reference, European connector pin 1 (GND)",
+            "parameters": [
+              {
+                "name": "return_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "The reviewed sources specify supply current and connector GND. A separate return-conductor current limit is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          },
+          {
+            "id": "request-3",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "board analog input receiving sensor output, European connector pin 3 (Output)",
+            "parameters": [
+              {
+                "name": "sensor_output_voltage",
+                "value": [
+                  0.5,
+                  4.5
+                ],
+                "unit": "V",
+                "kind": "signal_range",
+                "conditions": "Standard increasing output is non-ratiometric. Endpoint orientation follows the manufacturer left/right reference, with 0.5 Vdc left and 4.5 Vdc right.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "output_signal_delay",
+                "value": 4,
+                "unit": "ms",
+                "kind": "typical",
+                "conditions": "Table 1 typical output signal delay.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              },
+              {
+                "name": "sensor_output_current",
+                "value": null,
+                "unit": "mA",
+                "kind": "unknown",
+                "conditions": "Source specifies a typical 10 kOhm output load resistance pulled down to GND. Maximum source/sink output current is unspecified.",
+                "source_ids": [
+                  "HW-RTY-D"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "candidate",
+            "source_ids": [
+              "HW-RTY-D"
+            ],
+            "conditions": "The manufacturer describes steering and agricultural equipment among potential applications. This entry is a candidate for wheel-angle sensing and requires application-specific mechanical and electrical qualification. Electrical roles are from the controller viewpoint. The sensor output connects to a board analog input. Sensor supply and return have separate requirements. European pinout is pin 1 GND, pin 2 Vcc and pin 3 Output. North American pinout options swap pins 1 and 2. Verify the selected exact part and connector view. The selected model has a 60 degree total operating range (plus/minus 30 degrees), an integral shaft without lever and standard increasing output. Datasheet Table 1 gives a typical 10 kOhm output load resistance pulled down to GND. Confirm the complete controller input circuit against manufacturer loading requirements. The LV output is ratiometric. The HV output is non-ratiometric. Supply-range and output-range fields describe distinct electrical interfaces."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "published-interface",
+            "label": "Published interface candidate",
+            "offer_ids": [
+              "offer-rotary-position"
+            ],
+            "request_ids": [
+              "request-1",
+              "request-2",
+              "request-3"
+            ],
+            "conditions": "RTY060HVEAX, 60 degree range, European pinout, standard output, shaft without lever. Controller-specific compatibility and bench qualification Harness connector viewing face and mating-harness cavity numbering verification Power-on inrush current and duration Maximum source/sink output current and permitted input loading Controller input protection and behavior during sensor-output faults Mechanical steering linkage ratio, usable travel, mounting orientation and calibration",
+            "source_ids": [
+              "HW-RTY-P",
+              "HW-RTY-D",
+              "HW-RTY-I"
+            ],
+            "evidence_status": "candidate"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     }
-  ]
+  ],
+  "contracts_schema_version": 1
 }

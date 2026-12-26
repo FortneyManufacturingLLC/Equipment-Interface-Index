@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.util
 import json
-import math
 import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
+from contracts import load_bundle
+from contract_projection import validate_projection
+
 ROOT = Path(__file__).resolve().parents[1]
+CONTRACTS, CONTRACT_REGISTRY, CONTRACT_LOCK = load_bundle(ROOT)
 
 
 def load(path):
@@ -28,27 +30,8 @@ def unique(values, context):
 
 
 def validate_parameters(parameters, sources):
-    for parameter in parameters:
-        for key in ['name', 'value', 'unit', 'kind', 'conditions', 'source_ids']:
-            require(key in parameter, f'Missing parameter {key}')
-        value = parameter['value']
-        require(parameter['unit'] in ['V', 'mV', 'A', 'mA', 's', 'ms', 'us', 'Hz', '%', 'degC', 'degF'], 'Unsupported parameter unit')
-        require(parameter['kind'], 'Missing parameter semantics')
-        require(set(parameter['source_ids']) <= sources, 'Unknown parameter source')
-        if value is None:
-            require('unknown' in parameter['kind'], 'Null parameter must be unknown')
-            continue
-        require('unknown' not in parameter['kind'], 'Unknown parameter has a value')
-        require(parameter['source_ids'], 'Numeric claim requires a source')
-        values = value if isinstance(value, list) else [value]
-        require(len(values) in [1, 2], 'Parameter must be a number or a two-value range')
-        require(all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in values), 'Invalid numeric claim')
-        if isinstance(value, list):
-            require(len(value) == 2 and value[0] <= value[1], 'Invalid parameter range')
-        units_by_quantity = {'voltage': ['V', 'mV'], 'current': ['A', 'mA'], 'duration': ['s', 'ms', 'us']}
-        quantities = [part for part in parameter['name'].split('_') if part in units_by_quantity]
-        if quantities:
-            require(parameter['unit'] in units_by_quantity[quantities[-1]], 'Parameter unit mismatch')
+    result = CONTRACTS.validate_parameters(parameters, sources)
+    require(result['valid'], '\n'.join(result['errors']))
 
 
 def source_ids(record):
@@ -100,6 +83,10 @@ def validate(records, registry, kind):
                 require(requirement['capability'] in known, 'Unknown equipment capability')
                 require(requirement['role'], 'Missing connection role')
                 validate_parameters(requirement['parameters'], sources)
+        if 'capability_contract' in record:
+            result = CONTRACTS.validate_contract(record['capability_contract'], registry, sources)
+            require(result['valid'], record['id'] + '\n' + '\n'.join(result['errors']))
+            validate_projection(record, kind)
 
 
 def render_pinouts(records, registry, standards):
@@ -138,7 +125,7 @@ def render_pinouts(records, registry, standards):
 
 
 def build_outputs(records, registry, kind, standards=None):
-    payload = json.dumps(dict(kind=kind, records=records, capabilities=registry['capabilities']), ensure_ascii=False).replace('<', '\\u003c')
+    payload = json.dumps(dict(kind=kind, records=records, capabilities=registry['capabilities'], contracts={key: CONTRACT_LOCK[key] for key in ['version', 'repository', 'commit']}), ensure_ascii=False).replace('<', '\\u003c')
     template = (ROOT / 'tools/browser.html').read_text(encoding='utf-8')
     outputs = {'index.html': template.replace('__CATALOG_DATA__', payload)}
     if kind == 'boards':
@@ -156,12 +143,10 @@ def main():
     kind = 'boards' if (ROOT / 'data/boards.json').exists() else 'equipment'
     data = load(ROOT / f'data/{kind}.json')
     require(data['schema_version'] == 1, 'Unsupported catalog version')
-    registry_path = ROOT / ('data/capabilities.json' if kind == 'boards' else 'reference/capabilities.json')
-    registry = load(registry_path)
-    if kind == 'equipment':
-        lock = load(ROOT / 'reference/board-index.json')
-        digest = hashlib.sha256(registry_path.read_bytes()).hexdigest()
-        require(lock['capabilities_sha256'] == digest, 'Shared capability snapshot differs from lock')
+    registry = CONTRACT_REGISTRY
+    if 'contracts_schema_version' in data:
+        require(type(data['contracts_schema_version']) is int and data['contracts_schema_version'] == 1, 'Unsupported catalog contracts version')
+        require(all('capability_contract' in record for record in data['records']), 'Missing migrated capability contract')
     validate(data['records'], registry, kind)
     if not args.validate_only:
         outputs = build_outputs(data['records'], registry, kind, args.standards)

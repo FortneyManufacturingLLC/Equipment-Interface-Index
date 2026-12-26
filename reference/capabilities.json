@@ -137,6 +137,58 @@
       "id": "GP-MOTOR-CONTROL",
       "label": "Direction/PWM motor driver control group",
       "category": "group"
+    },
+    {
+      "id": "PI-UART",
+      "label": "UART protocol interface",
+      "category": "protocol"
+    },
+    {
+      "id": "PI-I2C",
+      "label": "I2C protocol interface",
+      "category": "protocol"
+    },
+    {
+      "id": "SV-NAVIGATION",
+      "label": "Navigation data service",
+      "category": "service"
+    },
+    {
+      "id": "SV-WHEEL-ANGLE",
+      "label": "Wheel-angle measurement service",
+      "category": "service"
+    },
+    {
+      "id": "SV-FLOW-RATE",
+      "label": "Flow-rate measurement service",
+      "category": "service"
+    },
+    {
+      "id": "SV-ROTARY-POSITION",
+      "label": "Rotary-position measurement service",
+      "category": "service"
+    }
+  ],
+  "metric_definitions": [
+    {
+      "name": "update_rate",
+      "dimension": "frequency"
+    },
+    {
+      "name": "data_age",
+      "dimension": "time"
+    },
+    {
+      "name": "latency",
+      "dimension": "time"
+    },
+    {
+      "name": "bus_rate",
+      "dimension": "bandwidth"
+    },
+    {
+      "name": "bit_rate",
+      "dimension": "bandwidth"
     }
   ]
 }

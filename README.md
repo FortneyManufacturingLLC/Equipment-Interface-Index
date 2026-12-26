@@ -8,7 +8,7 @@ The catalog contains 16 candidate equipment profiles. Each profile preserves exa
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. Search by model, application, capability ID or electrical claim.
 
-`data/equipment.json` owns equipment requirements. `reference/capabilities.json` is a locked snapshot from Board Capability Index. Its exact source commit and file hash live in `reference/board-index.json`.
+`data/equipment.json` owns equipment facts and connection requirements. `reference/capabilities.json` is a locked snapshot from Capability Contracts. `reference/contracts.lock.json` pins the registry, runtime, schemas and version by exact commit and hashes. [Contract integration and profile queries](docs/capability-contracts.md)
 
 The board catalog indexes per-contact roles, complete pin groups and assembly constraints. [Board catalog](https://github.com/FortneyManufacturingLLC/Board-Capability-Index/tree/codex/initial-indexes)
 
@@ -17,10 +17,10 @@ The board catalog indexes per-contact roles, complete pin groups and assembly co
 ```powershell
 python tools/catalog.py
 python tools/catalog.py --check
-python -m unittest discover -s tools -p test_catalog.py
+python -m unittest discover -s tools -p 'test_*.py'
 ```
 
-These commands use the Python standard library. Update the shared registry through Board Capability Index, then deliberately refresh the snapshot and lock. The initial validator and browser tools are copied from that repository under GPL-3.0-only.
+These commands use the Python standard library. Update shared definitions through Capability Contracts, then refresh both index snapshots and locks. The initial validator and browser tools are copied from that repository under GPL-3.0-only.
 
 ## Add a record
 

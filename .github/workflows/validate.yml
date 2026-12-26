@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tools -p test_catalog.py
+      - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: python tools/catalog.py --check

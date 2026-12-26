@@ -350,6 +350,118 @@
         }
       }
     }
+    function showContract(record) {
+      const contract = record.capability_contract;
+      if (!contract) return;
+      const section = node("section");
+      section.append(node("h3", "Offered and requested capabilities"));
+      section.append(
+        node(
+          "p",
+          `${contract.offers.length} offered · ${contract.requests.length} requested · ${contract.operating_profiles.length} operating profiles`,
+          "meta",
+        ),
+      );
+      section.append(
+        link(
+          `Capability Contracts ${data.contracts.version}`,
+          `${data.contracts.repository}/tree/${data.contracts.commit}`,
+        ),
+      );
+      const settings = node("details");
+      settings.append(
+        node("summary", "Operating profiles and selection constraints"),
+      );
+      const label = node("label", "Operating profile");
+      label.htmlFor = "operating-profile";
+      const picker = node("select");
+      picker.id = "operating-profile";
+      for (const profile of contract.operating_profiles) {
+        const option = node("option", profile.label);
+        option.value = profile.id;
+        picker.append(option);
+      }
+      const selected = node("div");
+      function renderProfile() {
+        const profile = contract.operating_profiles.find(
+          (item) => item.id === picker.value,
+        );
+        selected.replaceChildren();
+        if (!profile) return;
+        selected.append(
+          node("p", `Profile evidence · ${profile.evidence_status}`, "meta"),
+        );
+        if (profile.conditions) {
+          const conditions = node("details");
+          conditions.append(
+            node("summary", "Profile conditions"),
+            node("p", profile.conditions),
+          );
+          selected.append(conditions);
+        }
+        for (const [direction, ids] of [
+          ["offers", profile.offer_ids],
+          ["requests", profile.request_ids],
+        ]) {
+          const claims = contract[direction].filter((claim) =>
+            ids.includes(claim.id),
+          );
+          if (!claims.length) continue;
+          const list = node("details");
+          list.append(
+            node(
+              "summary",
+              `${direction === "offers" ? "Offers" : "Requests"} · ${claims.length}`,
+            ),
+          );
+          for (const claim of claims) {
+            const item = node("section");
+            item.append(
+              node("h3", claim.endpoint),
+              node(
+                "span",
+                `${claim.capability} · ${definitions.get(claim.capability).label}`,
+                "chip",
+              ),
+            );
+            if (Object.keys(claim.attributes).length)
+              item.append(node("p", JSON.stringify(claim.attributes), "meta"));
+            for (const metric of claim.metrics)
+              item.append(
+                node(
+                  "p",
+                  `${metric.name.replaceAll("_", " ")} · ${metric.minimum ?? "unknown"}…${metric.maximum ?? "unknown"} ${metric.unit} · ${metric.mode}`,
+                ),
+              );
+            if (claim.conditions)
+              item.append(node("p", claim.conditions, "meta"));
+            list.append(item);
+          }
+          selected.append(list);
+        }
+      }
+      settings.append(label, picker, selected);
+      for (const rule of contract.constraints.exclusive_sets)
+        settings.append(
+          node(
+            "p",
+            `Select at most ${rule.max_selected} of ${rule.profile_ids.join(", ")}`,
+            "notice",
+          ),
+        );
+      for (const rule of contract.constraints.shared_resources)
+        settings.append(
+          node(
+            "p",
+            `${rule.id} · shared capacity ${rule.capacity} ${rule.unit} · profile usage ${JSON.stringify(rule.usage)}`,
+            "meta",
+          ),
+        );
+      picker.addEventListener("change", renderProfile);
+      renderProfile();
+      section.append(settings);
+      detail.append(section);
+    }
     function show(record) {
       detail.replaceChildren();
       detail.append(node("h2", record.title));
@@ -375,6 +487,7 @@
           "notice",
         ),
       );
+      showContract(record);
       if (board) {
         const orientations = new Map();
         for (const connector of boardConnectors(record)) {
