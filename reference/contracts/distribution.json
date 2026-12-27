@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "registry": "data/capabilities.json",
+  "runtime": "src/capability_contracts.py",
+  "schemas": [
+    "schemas/capability-registry.schema.json",
+    "schemas/capability-contract.schema.json"
+  ],
+  "version_file": "VERSION"
+}

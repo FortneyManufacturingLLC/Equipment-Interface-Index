@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "namespace": "AgOpenNexus",
+  "policy": "IDs identify electrical roles. Each binding supplies its own limits, conditions and evidence. A group consumes all required member pins.",
+  "capabilities": [
+    {
+      "id": "PS-POWER-IN",
+      "label": "Power input",
+      "category": "power"
+    },
+    {
+      "id": "PS-SUPPLY-OUT",
+      "label": "Accessory or sensor supply output",
+      "category": "power"
+    },
+    {
+      "id": "PS-SUPPLY-RAIL",
+      "label": "Supply rail connection",
+      "category": "power"
+    },
+    {
+      "id": "PS-RETURN",
+      "label": "Common power return",
+      "category": "power"
+    },
+    {
+      "id": "PS-SIGNAL-RETURN",
+      "label": "Signal return or reference",
+      "category": "power"
+    },
+    {
+      "id": "AI-VOLTAGE",
+      "label": "Analog voltage input",
+      "category": "analog"
+    },
+    {
+      "id": "AI-CURRENT-LOOP",
+      "label": "Current-loop analog input",
+      "category": "analog"
+    },
+    {
+      "id": "AI-DIFFERENTIAL",
+      "label": "Differential analog input member",
+      "category": "analog"
+    },
+    {
+      "id": "AI-MCU-UNCONDITIONED",
+      "label": "Jumpered MCU analog connection",
+      "category": "analog"
+    },
+    {
+      "id": "DI-DIGITAL",
+      "label": "Discrete switch input",
+      "category": "input"
+    },
+    {
+      "id": "DI-PULSE",
+      "label": "Pulse input",
+      "category": "input"
+    },
+    {
+      "id": "DO-MOTOR-TERMINAL",
+      "label": "Motor driver terminal",
+      "category": "output"
+    },
+    {
+      "id": "DO-MODE-DEPENDENT",
+      "label": "Configuration-dependent driver terminal",
+      "category": "output"
+    },
+    {
+      "id": "DO-HIGH-SIDE",
+      "label": "High-side switched output",
+      "category": "output"
+    },
+    {
+      "id": "DO-LOW-SIDE",
+      "label": "Low-side switched output",
+      "category": "output"
+    },
+    {
+      "id": "DO-POWERED-CHANGEOVER",
+      "label": "Powered supply/ground changeover output",
+      "category": "output"
+    },
+    {
+      "id": "DO-PULSE",
+      "label": "Pulse output",
+      "category": "output"
+    },
+    {
+      "id": "PI-CAN-H",
+      "label": "CAN high conductor",
+      "category": "communications"
+    },
+    {
+      "id": "PI-CAN-L",
+      "label": "CAN low conductor",
+      "category": "communications"
+    },
+    {
+      "id": "PI-CAN",
+      "label": "CAN bus interface group",
+      "category": "group"
+    },
+    {
+      "id": "GP-H-BRIDGE",
+      "label": "Paired reversing motor drive",
+      "category": "group"
+    },
+    {
+      "id": "GP-WAS",
+      "label": "Wheel-angle sensor interface group",
+      "category": "group"
+    },
+    {
+      "id": "SP-NOT-CONNECTED",
+      "label": "Unconnected position",
+      "category": "special"
+    },
+    {
+      "id": "SP-UNRESOLVED",
+      "label": "Contact function unresolved",
+      "category": "special"
+    },
+    {
+      "id": "IO-LOGIC",
+      "label": "Configurable logic-level I/O",
+      "category": "communications"
+    },
+    {
+      "id": "DO-PWM-LOGIC",
+      "label": "Logic-level PWM output",
+      "category": "output"
+    },
+    {
+      "id": "DO-DIRECTION-LOGIC",
+      "label": "Logic-level direction output",
+      "category": "output"
+    },
+    {
+      "id": "GP-MOTOR-CONTROL",
+      "label": "Direction/PWM motor driver control group",
+      "category": "group"
+    },
+    {
+      "id": "PI-UART",
+      "label": "UART protocol interface",
+      "category": "protocol"
+    },
+    {
+      "id": "PI-I2C",
+      "label": "I2C protocol interface",
+      "category": "protocol"
+    },
+    {
+      "id": "PI-IO-LINK",
+      "label": "IO-Link master-device interface",
+      "category": "protocol"
+    },
+    {
+      "id": "SV-PRESSURE",
+      "label": "Pressure measurement service",
+      "category": "service"
+    },
+    {
+      "id": "SV-NAVIGATION",
+      "label": "Navigation data service",
+      "category": "service"
+    },
+    {
+      "id": "SV-WHEEL-ANGLE",
+      "label": "Wheel-angle measurement service",
+      "category": "service"
+    },
+    {
+      "id": "SV-FLOW-RATE",
+      "label": "Flow-rate measurement service",
+      "category": "service"
+    },
+    {
+      "id": "SV-ROTARY-POSITION",
+      "label": "Rotary-position measurement service",
+      "category": "service"
+    }
+  ],
+  "metric_definitions": [
+    {
+      "name": "update_rate",
+      "dimension": "frequency"
+    },
+    {
+      "name": "data_age",
+      "dimension": "time"
+    },
+    {
+      "name": "latency",
+      "dimension": "time"
+    },
+    {
+      "name": "bus_rate",
+      "dimension": "bandwidth"
+    },
+    {
+      "name": "bit_rate",
+      "dimension": "bandwidth"
+    },
+    {
+      "name": "process_cycle_time",
+      "dimension": "time"
+    }
+  ]
+}

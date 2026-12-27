@@ -3,3 +3,4 @@
 *.json text eol=lf
 *.py text eol=lf
 *.html text eol=lf
+VERSION text eol=lf

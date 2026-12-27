@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/NexusCommons/Capability-Contracts",
+  "commit": "a8b3f260af78257f24dda437c56761e154376e10",
+  "version": "0.1.0",
+  "registry": "reference/capabilities.json",
+  "runtime": "reference/contracts/src/capability_contracts.py",
+  "files": [
+    {
+      "path": "reference/capabilities.json",
+      "source_path": "data/capabilities.json",
+      "sha256": "9720adaf3af7aa9685478b76b2ef35abd355a253fbac67399aa15c461824726d"
+    },
+    {
+      "path": "reference/contracts/src/capability_contracts.py",
+      "source_path": "src/capability_contracts.py",
+      "sha256": "2b199436282d75a87877c823663d01b5dade3300a35b66144a15d9a1cb03fbd1"
+    },
+    {
+      "path": "reference/contracts/VERSION",
+      "source_path": "VERSION",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
+    {
+      "path": "reference/contracts/schemas/capability-registry.schema.json",
+      "source_path": "schemas/capability-registry.schema.json",
+      "sha256": "3917c281e66b63e40fd69c918bd9b4ea2c1b68ddcc08b5ae303ba7a6698dc3f6"
+    },
+    {
+      "path": "reference/contracts/schemas/capability-contract.schema.json",
+      "source_path": "schemas/capability-contract.schema.json",
+      "sha256": "53479806a8dae9f8042d47d3d3ed3953a2cbc31d808539590da0dce942f88a7f"
+    },
+    {
+      "path": "reference/contracts/distribution.json",
+      "source_path": "distribution.json",
+      "sha256": "19729904ecb9cae2b0bfc9c9c97a165a761a079c7bd267300422b73c3f8ff908"
+    }
+  ]
+}
